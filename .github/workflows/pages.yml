@@ -1,5 +1,7 @@
 name: Pages
 
+# Publishes site/ on every push that changes it. Needs Settings > Pages > Source: GitHub Actions.
+
 on:
   push:
     branches: [main]
