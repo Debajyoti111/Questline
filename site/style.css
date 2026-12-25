@@ -1129,6 +1129,372 @@ h1 {
   margin-bottom: 10px;
 }
 
+/* ---- pricing ---- */
+.pricing {
+  padding-block: clamp(100px, 12vh, 170px);
+}
+.top-link {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0 6px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.top-link:hover {
+  color: var(--gold);
+}
+.tiers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 20px;
+}
+.tier {
+  --c: var(--cyan);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(20px, 2.8vw, 40px) clamp(28px, 2.8vw, 40px);
+  overflow: hidden;
+  background: var(--surface);
+  clip-path: var(--cut-lg);
+}
+.tier.plus {
+  --c: var(--gold);
+  background: #171024;
+}
+.live .tier:not(.in) {
+  opacity: 0;
+}
+.tier > :not(.rays) {
+  position: relative;
+}
+/* The road runs through both cards: five stops for free, then Plus and on past the edge. */
+.trail {
+  display: block;
+  flex: none;
+  width: calc(100% + 2 * clamp(20px, 2.8vw, 40px));
+  height: 110px;
+  overflow: visible;
+  margin: 34px calc(-1 * clamp(20px, 2.8vw, 40px)) 22px;
+}
+.trail path {
+  fill: var(--surface);
+  stroke: var(--c);
+  stroke-width: 5;
+}
+.trail .trail-bed,
+.trail .trail-lit {
+  fill: none;
+}
+.trail .trail-bed {
+  stroke: var(--line);
+  stroke-width: 14;
+}
+.trail-lit {
+  stroke-dasharray: 1;
+}
+.trail-stops path,
+.trail-hex {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.free .trail-stops path {
+  fill: var(--cyan);
+}
+.trail-hex path:first-child {
+  fill: var(--gold);
+}
+.trail .trail-cross {
+  stroke: var(--surface);
+  stroke-width: 8;
+}
+.rays {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(circle at 28% 34%, #000, transparent 72%);
+  mask-image: radial-gradient(circle at 28% 34%, #000, transparent 72%);
+}
+.rays::before {
+  content: '';
+  position: absolute;
+  left: 28%;
+  top: 34%;
+  width: 2400px;
+  aspect-ratio: 1;
+  margin: -1200px 0 0 -1200px;
+  background: repeating-conic-gradient(rgb(255 196 107 / 0.2) 0 10deg, transparent 10deg 24deg);
+}
+.tier h3 {
+  font:
+    900 clamp(26px, 2.6vw, 38px) / 1.05 Orbitron,
+    sans-serif;
+}
+.plus-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+.soon {
+  padding: 6px 16px;
+  background: var(--surface);
+  color: var(--gold);
+  font-weight: 600;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.price {
+  display: block;
+  margin-top: 14px;
+  font:
+    900 clamp(72px, 9.6vw, 148px) / 1 Orbitron,
+    sans-serif;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--c);
+  perspective: 600px;
+}
+.free .price {
+  font-size: clamp(72px, 7vw, 108px);
+}
+.price i {
+  display: inline-block;
+  font-style: normal;
+}
+.price-note {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 600;
+}
+.prices > div {
+  display: none;
+}
+.plus:has([value='monthly']:checked) [data-plan='monthly'],
+.plus:has([value='quarterly']:checked) [data-plan='quarterly'],
+.plus:has([value='lifetime']:checked) [data-plan='lifetime'] {
+  display: block;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  border: 0;
+}
+.plans label {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  min-height: 78px;
+  align-content: center;
+  padding: 12px 18px;
+  background: var(--next);
+  clip-path: var(--cut);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.plans label:hover {
+  background: #2a2662;
+}
+.plans input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.plans b {
+  font:
+    800 22px/1.2 Orbitron,
+    sans-serif;
+}
+.plans label:has(:checked) {
+  background: var(--gold);
+  color: var(--surface);
+}
+.plans label:has(:focus-visible) {
+  outline: 3px solid var(--text);
+  outline-offset: -6px;
+}
+.plans label:has(:checked:focus-visible) {
+  outline-color: var(--surface);
+}
+.perks {
+  display: grid;
+  gap: 12px;
+  margin: 28px 0;
+}
+.plus .perks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+}
+.perks li {
+  position: relative;
+  padding-left: 30px;
+  line-height: 1.35;
+}
+.perks li::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0.4em;
+  width: 11px;
+  height: 11px;
+  background: var(--c);
+  transform: rotate(45deg);
+}
+.tier .btn,
+.small-print {
+  margin-top: auto;
+}
+.small-print {
+  font-size: 16px;
+  color: var(--muted);
+}
+.versus {
+  width: 100%;
+  margin-top: 20px;
+  border-spacing: 0;
+  background: var(--surface);
+  clip-path: var(--cut-lg);
+  line-height: 1.35;
+}
+.versus caption {
+  padding: 80px 0 26px;
+  text-align: left;
+  font:
+    900 clamp(28px, 3.4vw, 48px) / 1 Orbitron,
+    sans-serif;
+  text-shadow: 0 0 30px var(--surface);
+}
+.versus th,
+.versus td {
+  padding: 17px clamp(10px, 2vw, 28px);
+  text-align: left;
+  font-weight: 400;
+}
+.versus tbody th {
+  padding-left: clamp(16px, 2.8vw, 40px);
+  font-weight: 600;
+}
+.versus small {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+.versus thead tr > th {
+  padding-block: 28px 18px;
+  font:
+    900 clamp(18px, 2vw, 28px) / 1 Orbitron,
+    sans-serif;
+  color: var(--cyan);
+}
+.versus thead tr > th:last-child {
+  color: var(--gold);
+}
+.versus tr > :nth-child(2) {
+  width: 24%;
+}
+.versus tr > :nth-child(3) {
+  width: 32%;
+  background: #241a2b;
+  font-weight: 600;
+}
+.versus tbody tr > * {
+  border-top: 2px solid var(--raised);
+}
+@media (hover: hover) {
+  .versus tbody tr:hover > * {
+    background: var(--next);
+  }
+}
+.versus tbody tr:last-child > * {
+  padding-bottom: 32px;
+}
+.yes,
+.no {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+.yes {
+  background: var(--cyan)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7' fill='none' stroke='%2307060f' stroke-width='3.5'/%3E%3C/svg%3E")
+    center / 20px no-repeat;
+  clip-path: polygon(7px 0, 100% 0, 100% 19px, 19px 100%, 0 100%, 0 7px);
+}
+td:last-child .yes {
+  background-color: var(--gold);
+}
+.no {
+  background: linear-gradient(var(--muted), var(--muted)) center / 16px 3px no-repeat;
+}
+@keyframes trail-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes trail-pop {
+  from {
+    transform: scale(0) rotate(-180deg);
+  }
+}
+@keyframes rays-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes value-pop {
+  from {
+    transform: translateX(40px) scale(0.6);
+    opacity: 0;
+  }
+}
+.live .in .trail-lit {
+  animation: trail-draw 0.9s 0.35s cubic-bezier(0.6, 0, 0.3, 1) backwards;
+}
+.live .in .trail-stops path,
+.live .in .trail-hex {
+  animation: trail-pop 0.5s 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+.live .in .trail-stops path:nth-child(2) {
+  animation-delay: 0.62s;
+}
+.live .in .trail-stops path:nth-child(3) {
+  animation-delay: 0.74s;
+}
+.live .in .trail-stops path:nth-child(4) {
+  animation-delay: 0.86s;
+}
+.live .in .trail-stops path:nth-child(5) {
+  animation-delay: 0.98s;
+}
+.live .in .trail-stops path:nth-child(6) {
+  animation-delay: 1.1s;
+}
+.live .rays::before {
+  animation: rays-turn 70s linear infinite paused;
+}
+.live .near .rays::before {
+  animation-play-state: running;
+}
+.live .versus tbody tr:not(.in) td {
+  opacity: 0;
+}
+.live .versus .in td {
+  animation: value-pop 0.45s var(--out) backwards;
+}
+.live .versus .in td:last-child {
+  animation-delay: 0.1s;
+}
+
 /* ---- download ---- */
 .download {
   display: grid;
@@ -1405,6 +1771,7 @@ details p {
   .split,
   .logs-copy,
   .logs-grid,
+  .tiers,
   .steps,
   .faq {
     grid-template-columns: minmax(0, 1fr);
@@ -1422,6 +1789,7 @@ details p {
     gap: 10px;
   }
   .brand span,
+  .top-link,
   .hud-xp {
     display: none;
   }
@@ -1477,6 +1845,26 @@ details p {
     right: 2%;
     bottom: -3%;
     width: 38%;
+  }
+  .plans,
+  .plus .perks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .price,
+  .free .price {
+    font-size: clamp(52px, 19vw, 110px);
+  }
+  .plans label {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    min-height: 60px;
+  }
+  .versus th,
+  .versus td {
+    padding-inline: 10px;
+  }
+  .versus tbody th {
+    padding-left: 16px;
   }
   .gates {
     grid-template-columns: minmax(0, 1fr);

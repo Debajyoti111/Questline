@@ -893,6 +893,91 @@ export function devices({ $, motion, pointer, clamp, fx }) {
   };
 }
 
+// ---------------------------------------------------------------- free and Plus
+export function plans({ $, fx, INK, motion, world, now, view }) {
+  const [free, plus] = $('tiers').children;
+  const table = $('versus');
+  const end = free.querySelector('.trail-end');
+  const hex = plus.querySelector('.trail-hex');
+  const rows = [...table.querySelectorAll('tbody tr')];
+  let nextBolt = 0;
+
+  /** The jump from the last free stop to Plus. */
+  const jump = () => {
+    const a = middle(end);
+    const b = middle(hex);
+    return [a.x, a.y, b.x, b.y];
+  };
+
+  function arrive(card, from) {
+    card.classList.add('in');
+    card.animate(
+      [
+        { transform: `perspective(1200px) ${from}`, opacity: 0 },
+        { transform: 'perspective(1200px)', opacity: 1 },
+      ],
+      { duration: 700, easing: 'cubic-bezier(0.2, 1.3, 0.4, 1)' },
+    );
+  }
+
+  function land() {
+    const c = middle(hex);
+    fx.burst(c.x, c.y, { n: 60, power: 900, color: INK.gold });
+    world()?.shock(...toWorld(c.x, c.y), now(), 1.4);
+    nextBolt = now() + 0.1;
+  }
+
+  // The style sheet shows the chosen price; this only makes it land.
+  for (const input of plus.querySelectorAll('input'))
+    input.addEventListener('change', () => {
+      if (!motion.on) return;
+      const shown = plus.querySelector(`.prices [data-plan='${input.value}']`);
+      [...shown.querySelectorAll('i')].forEach((digit, i) =>
+        digit.animate(
+          [
+            { transform: 'translateY(90%) rotateX(-100deg)', opacity: 0 },
+            { transform: 'none', opacity: 1 },
+          ],
+          {
+            duration: 480,
+            delay: i * 45,
+            easing: 'cubic-bezier(0.2, 1.7, 0.4, 1)',
+            fill: 'backwards',
+          },
+        ),
+      );
+      const c = middle(shown.querySelector('.price'));
+      const forGood = input.value === 'lifetime';
+      fx.burst(c.x, c.y, { n: forGood ? 90 : 36, power: forGood ? 1100 : 620, color: INK.gold });
+      if (!forGood) return;
+      fx.party();
+      view.warp = 1;
+      world()?.shock(0, -0.3, now(), 1.6);
+    });
+
+  return {
+    frame() {
+      const line = innerHeight * 0.78;
+      if (!free.classList.contains('in') && free.getBoundingClientRect().top < line)
+        arrive(free, 'translate3d(-60%, 60px, -400px) rotateY(70deg)');
+      if (!plus.classList.contains('in') && plus.getBoundingClientRect().top < line) {
+        arrive(plus, 'translate3d(20%, 80px, 500px) rotateY(-50deg) rotateZ(8deg)');
+        setTimeout(() => motion.on && visible(plus) && land(), 420);
+      }
+      const near = visible(plus);
+      plus.classList.toggle('near', near);
+      if (near && plus.classList.contains('in') && now() > nextBolt && nextBolt) {
+        nextBolt = now() + 1.6 + Math.random() * 2.4;
+        fx.bolt(jump, { color: INK.gold, life: 0.4, wild: 12 });
+      }
+      if (visible(table))
+        for (const r of rows)
+          if (!r.classList.contains('in') && r.getBoundingClientRect().top < innerHeight * 0.9)
+            r.classList.add('in');
+    },
+  };
+}
+
 // ---------------------------------------------------------------- the two gates
 export function gates({ $, fx, INK, motion, world, now, view }) {
   const ua = navigator.userAgent;
