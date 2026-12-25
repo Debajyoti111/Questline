@@ -894,8 +894,9 @@ export function devices({ $, motion, pointer, clamp, fx }) {
 }
 
 // ---------------------------------------------------------------- free and Plus
-export function plans({ $, fx, INK, motion, world, now, view }) {
+export function pricing({ $, fx, INK, motion, world, now, view }) {
   const [free, plus] = $('tiers').children;
+  const price = $('price');
   const table = $('versus');
   const end = free.querySelector('.trail-end');
   const hex = plus.querySelector('.trail-hex');
@@ -927,33 +928,33 @@ export function plans({ $, fx, INK, motion, world, now, view }) {
     nextBolt = now() + 0.1;
   }
 
-  // The style sheet shows the chosen price; this only makes it land.
-  for (const input of plus.querySelectorAll('input'))
-    input.addEventListener('change', () => {
-      if (!motion.on) return;
-      const shown = plus.querySelector(`.prices [data-plan='${input.value}']`);
-      [...shown.querySelectorAll('i')].forEach((digit, i) =>
-        digit.animate(
-          [
-            { transform: 'translateY(90%) rotateX(-100deg)', opacity: 0 },
-            { transform: 'none', opacity: 1 },
-          ],
-          {
-            duration: 480,
-            delay: i * 45,
-            easing: 'cubic-bezier(0.2, 1.7, 0.4, 1)',
-            fill: 'backwards',
-          },
-        ),
-      );
-      const c = middle(shown.querySelector('.price'));
-      const forGood = input.value === 'lifetime';
-      fx.burst(c.x, c.y, { n: forGood ? 90 : 36, power: forGood ? 1100 : 620, color: INK.gold });
-      if (!forGood) return;
-      fx.party();
-      view.warp = 1;
-      world()?.shock(0, -0.3, now(), 1.6);
-    });
+  function slam() {
+    [...price.querySelectorAll('i')].forEach((digit, i) =>
+      digit.animate(
+        [
+          { transform: 'translateY(90%) rotateX(-100deg)', opacity: 0 },
+          { transform: 'none', opacity: 1 },
+        ],
+        {
+          duration: 480,
+          delay: i * 70,
+          easing: 'cubic-bezier(0.2, 1.7, 0.4, 1)',
+          fill: 'backwards',
+        },
+      ),
+    );
+  }
+
+  // A toy, not a control: nothing is bought here.
+  price.addEventListener('click', () => {
+    if (!motion.on) return;
+    const c = middle(price);
+    slam();
+    fx.burst(c.x, c.y, { n: 90, power: 1100, color: INK.gold });
+    fx.party();
+    view.warp = 1;
+    world()?.shock(0, -0.3, now(), 1.6);
+  });
 
   return {
     frame() {
@@ -962,6 +963,7 @@ export function plans({ $, fx, INK, motion, world, now, view }) {
         arrive(free, 'translate3d(-60%, 60px, -400px) rotateY(70deg)');
       if (!plus.classList.contains('in') && plus.getBoundingClientRect().top < line) {
         arrive(plus, 'translate3d(20%, 80px, 500px) rotateY(-50deg) rotateZ(8deg)');
+        slam();
         setTimeout(() => motion.on && visible(plus) && land(), 420);
       }
       const near = visible(plus);
