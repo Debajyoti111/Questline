@@ -3,7 +3,7 @@
 import { createFx, INK } from './fx.js';
 import { createLetters } from './letters.js';
 import { createWorld } from './world.js';
-import { hero, day, habits, board, logs, devices, gates } from './scenes.js';
+import { hero, day, habits, board, logs, devices, plans, gates } from './scenes.js';
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -211,7 +211,7 @@ const app = {
 };
 const letters = [...document.querySelectorAll('[data-letters]')].map(createLetters);
 app.letters = letters;
-const scenes = [hero, day, habits, board, logs, devices, gates].map((s) => s(app)).filter(Boolean);
+const scenes = [hero, day, habits, board, logs, devices, plans, gates].map((s) => s(app)).filter(Boolean);
 
 let last = 0;
 let running = false;
