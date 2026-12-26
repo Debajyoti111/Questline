@@ -53,7 +53,7 @@ Windows 10 or 11 (64-bit), or a phone or tablet with Android 10 or newer.
 3. Tap **Install**. If Play Protect warns you, open **More details** and choose **Install anyway**.
 4. Allow notifications and alarms, so reminders can ring.
 
-Questline is not in the Google Play Store yet, and the Windows app is only available as a download. Get both only from this page or the [website](https://questline.azublazestudios.com/).
+Questline is not in the Google Play Store yet. Download it only from this page or the [website](https://questline.azublazestudios.com/).
 
 **To update,** make a backup in the app, then install the [newest version](https://github.com/Debajyoti111/Questline/releases/latest) over the old one. Your data stays.
 
@@ -61,9 +61,7 @@ Questline is not in the Google Play Store yet, and the Windows app is only avail
 
 The app is free and has no ads, and during the beta everything in it is free.
 
-On Windows, everything is free, with every avatar and frame open and nothing to buy. Download it here or from the website.
-
-On Android, **Questline Plus** will be an optional upgrade in the Google Play version. You buy it once for $9.99 and keep it for life, with no subscription. It is not on sale yet. When it is, the free version will still have unlimited tasks and habits, notes, reminders, Wi-Fi sync and backups. It will start with 2 projects, 1 diary and 3 avatars. Levels 10, 20 and 30 each add a project and a diary, and more avatars and frames open up until level 50. Plus will add online sync, handwriting into text, more than one profile, all avatars and frames at once, your own profile picture, and projects and diaries without a limit. [Compare the two](https://questline.azublazestudios.com/#pricing).
+**Questline Plus** will be an optional upgrade that you buy once for $9.99 and keep for life, with no subscription. It is not on sale yet. It comes to Android first and to Windows later. When it is on sale, the free version will still have unlimited tasks and habits, notes, reminders, Wi-Fi sync and backups. It will start with 2 projects, 1 diary and 3 avatars. Levels 10, 20 and 30 each add a project and a diary, and more avatars and frames open up until level 50. Plus will add online sync, handwriting into text, more than one profile, all avatars and frames at once, your own profile picture, and projects and diaries without a limit. [Compare the two](https://questline.azublazestudios.com/#pricing).
 
 ## Report a bug
 
