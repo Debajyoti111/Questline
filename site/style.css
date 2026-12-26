@@ -2026,6 +2026,104 @@ details p {
   max-width: 62ch;
   padding-bottom: 24px;
 }
+.tip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  align-items: center;
+  gap: clamp(28px, 5vw, 80px);
+  margin-top: clamp(60px, 9vh, 110px);
+  padding: clamp(20px, 3.4vw, 52px);
+  background: #171024;
+  clip-path: var(--cut-lg);
+}
+.tip h2 {
+  margin: 0;
+  font-size: clamp(28px, 3.6vw, 52px);
+}
+.tip p {
+  max-width: 52ch;
+  margin-top: 14px;
+}
+.tip .tip-small {
+  color: var(--muted);
+  font-size: 16px;
+}
+.tip-box {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+}
+.tip-box svg {
+  width: 170px;
+}
+.tip-box .btn {
+  width: 100%;
+  background: var(--gold);
+}
+.tip-box .btn:hover {
+  background: #fff;
+}
+.tip:has(.open) {
+  align-items: start;
+}
+.tip-box.open {
+  gap: 0;
+}
+.tip-box iframe {
+  width: 100%;
+  height: 900px;
+  border: 0;
+  background: #faf7f2;
+}
+.mug,
+.mug-handle,
+.steam path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 6;
+}
+.mug-fill {
+  fill: var(--gold);
+}
+.mug-mark {
+  fill: var(--surface);
+}
+.steam path {
+  stroke: var(--cyan);
+  stroke-width: 5;
+}
+.live .steam path {
+  animation: steam 3.2s ease-in-out infinite;
+}
+.live .steam path:nth-child(2) {
+  animation-delay: -1.1s;
+}
+.live .steam path:nth-child(3) {
+  animation-delay: -2.2s;
+}
+.live .mug-mark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sip 3.2s ease-in-out infinite;
+}
+@keyframes steam {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+@keyframes sip {
+  50% {
+    transform: scale(1.25) rotate(90deg);
+  }
+}
 .foot {
   padding-bottom: calc(40px + env(safe-area-inset-bottom));
 }
@@ -2098,6 +2196,13 @@ details p {
 
 /* ---- small screens ---- */
 @media (max-width: 900px) {
+  .tip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tip-box {
+    width: min(440px, 100%);
+    margin-inline: auto;
+  }
   .know {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2247,6 +2352,14 @@ details p {
   }
   .versus tbody th {
     padding-left: 16px;
+  }
+  /* The tip box needs every pixel of a narrow phone. */
+  .tip-box.open {
+    width: calc(100% + 40px);
+    margin-inline: -20px;
+  }
+  .tip-box iframe {
+    height: 960px;
   }
   .gates {
     grid-template-columns: minmax(0, 1fr);
