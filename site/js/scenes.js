@@ -1041,7 +1041,7 @@ export function looks({ $, fx, INK, motion }) {
     const plus = both.some((b) => need(b) === 'Plus');
     const level = Math.max(...levels);
     $('look-need').textContent = plus
-      ? 'With Plus, at any level'
+      ? 'Plus on Google Play'
       : level === 1
         ? 'Free from the start'
         : `Free at level ${String(level)}`;
