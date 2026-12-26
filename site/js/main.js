@@ -382,6 +382,29 @@ async function release() {
   }
 }
 
+// ---- the tip box: BuyATreat's own widget, loaded only when asked for ----
+$('tip-open').addEventListener('click', (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const link = e.currentTarget;
+  const frame = document.createElement('iframe');
+  frame.title = 'Tip box from BuyATreat';
+  frame.allow = 'payment';
+  frame.src = 'https://buyatreat.com/widget/azublazestudios';
+  // A blocked frame gives no reliable error, so the way round it is always there.
+  const around = document.createElement('p');
+  around.className = 'tip-small';
+  const page = document.createElement('a');
+  page.href = link.href;
+  page.target = '_blank';
+  page.rel = 'noopener';
+  page.textContent = 'open the tip page';
+  around.append('Box empty, or payment not working? Then ', page, '.');
+  $('tip-box').classList.add('open');
+  $('tip-box').replaceChildren(frame, around);
+  frame.focus();
+});
+
 apply();
 showXp();
 Object.assign(view, wanted());

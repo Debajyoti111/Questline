@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; connect-src https://api.github.com; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; connect-src https://api.github.com; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://buyatreat.com"
     />
     <title>Questline: level up your day</title>
     <meta
@@ -1143,11 +1143,53 @@
           </div>
         </section>
 
+        <section class="wrap" id="tip">
+          <div class="tip">
+            <div>
+              <h2>Buy me a coffee</h2>
+              <p>
+                Questline comes from AzuBlazeStudios, a one-person studio for apps and games. If you like
+                the work, you can leave a tip of any amount, in Indian rupees.
+              </p>
+              <p>
+                It is a thank-you. It does not unlock Plus or anything else in an app.
+              </p>
+              <p class="tip-small">
+                Tips go through BuyATreat, and Razorpay takes the payment. The tip box loads from them
+                only when you open it. <a href="privacy.html#website">What that shares</a>.
+              </p>
+            </div>
+            <div class="tip-box" id="tip-box">
+              <svg viewBox="24 0 124 160" aria-hidden="true">
+                <g class="steam">
+                  <path d="M54 50q-10-12 0-22t0-20" />
+                  <path d="M78 50q-10-12 0-22t0-20" />
+                  <path d="M102 50q-10-12 0-22t0-20" />
+                </g>
+                <path class="mug-handle" d="M118 78h16l10 10v18l-10 10h-16" />
+                <path class="mug" d="M34 62h88v64l-16 16H50l-16-16z" />
+                <path class="mug-fill" d="M42 82h72v40l-12 12H54l-12-12z" />
+                <path class="mug-mark" d="M78 94l12 13-12 13-12-13z" />
+              </svg>
+              <!-- Without scripts this link opens the tip page itself. -->
+              <a
+                class="btn"
+                id="tip-open"
+                href="https://buyatreat.com/@azublazestudios"
+                target="_blank"
+                rel="noopener"
+                >Leave a tip</a
+              >
+            </div>
+          </div>
+        </section>
+
         <footer class="wrap foot">
           <p class="wordmark" data-letters>QUESTLINE</p>
           <p>
             <a href="https://github.com/Debajyoti111/Questline/issues">Report a bug</a>
             <a href="#pricing">Pricing</a>
+            <a href="#tip">Buy me a coffee</a>
             <a href="privacy.html">Privacy policy</a>
             <a href="terms.html">Terms of service</a>
           </p>
