@@ -71,6 +71,6 @@ Official versions for Google Play and the Microsoft Store are planned and are no
 
 ## About this repository
 
-It holds the [website](https://questline.azublazestudios.com/) (in `site/`) and the [installers](https://github.com/Debajyoti111/Questline/releases). The app's source code is not published here.
+It holds the [website](https://questline.azublazestudios.com/) (in `site/`) and the [installers](https://github.com/Debajyoti111/Questline/releases/latest). The app's source code is not published here.
 
 Made by AzuBlazeStudios · [Privacy policy](https://questline.azublazestudios.com/privacy.html) · [Terms of service](https://questline.azublazestudios.com/terms.html)
