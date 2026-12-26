@@ -36,7 +36,7 @@ Windows 10 or 11 (64-bit), or a phone or tablet with Android 10 or newer.
 - **It is stored on your device** and works offline. There is no Questline server.
 - **Sync over Wi-Fi.** Scan a QR code and two devices on the same network sync directly.
 - **Sync online if you want to,** through your own Google Drive, Supabase or Firebase. On Android this is part of Questline Plus, and the beta has it for free. Your content is encrypted before it leaves your device.
-- **Let an AI assistant help, if you choose.** On Windows you can connect one, such as Claude, to work with your tasks and notes. It is off until you turn it on. This is paused from beta 16, until Plus benefits come to Windows.
+- **Let an AI assistant help, if you choose.** On Windows you can connect one, such as Claude, to work with your tasks and notes. It is off until you turn it on. On Windows this is part of Questline Plus.
 
 ## Install
 
@@ -61,7 +61,7 @@ Questline is not in the Google Play Store yet. Download it only from this page o
 
 The app is free and has no ads. Until Questline Plus goes on sale, the Android beta includes everything. The Windows beta has the free version and online sync.
 
-**Questline Plus** will be an optional upgrade that you buy once for $9.99 and keep for life, with no subscription. It is not on sale yet. It comes to Android first. Buying it does not unlock the Windows app yet, but Plus benefits are coming to Windows soon. The free version has unlimited tasks and habits, notes, reminders, Wi-Fi sync and backups. It starts with 2 projects, 1 diary and 3 avatars. Levels 10, 20 and 30 each add a project and a diary, and more avatars and frames open up until level 50. Plus adds online sync, handwriting into text, more than one profile, all avatars and frames at once, your own profile picture, and projects and diaries without a limit. [Compare the two](https://questline.azublazestudios.com/#pricing).
+**Questline Plus** will be an optional upgrade that you buy once for $9.99 and keep for life, with no subscription. It is not on sale yet. You buy it in the Android app, and it also unlocks your Windows PCs when you sign in there with the same Google account. The free version has unlimited tasks and habits, notes, reminders, Wi-Fi sync and backups. It starts with 2 projects, 1 diary and 3 avatars. Levels 10, 20 and 30 each add a project and a diary, and more avatars and frames open up until level 50. Plus adds online sync, handwriting into text, more than one profile, all avatars and frames at once, your own profile picture, and projects and diaries without a limit. [Compare the two](https://questline.azublazestudios.com/#pricing).
 
 ## Report a bug
 
