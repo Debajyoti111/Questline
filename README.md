@@ -53,7 +53,7 @@ Windows 10 or 11 (64-bit), or a phone or tablet with Android 10 or newer.
 3. Tap **Install**. If Play Protect warns you, open **More details** and choose **Install anyway**.
 4. Allow notifications and alarms, so reminders can ring.
 
-Questline is not in the Google Play Store yet. Download it only from this page or the [website](https://questline.azublazestudios.com/).
+Questline is not in the Google Play Store or the Microsoft Store yet. Download it only from this page or the [website](https://questline.azublazestudios.com/).
 
 **To update,** make a backup in the app, then install the [newest version](https://github.com/Debajyoti111/Questline/releases/latest) over the old one. Your data stays.
 
@@ -61,7 +61,9 @@ Questline is not in the Google Play Store yet. Download it only from this page o
 
 The Windows and Android apps you download here or from the [website](https://questline.azublazestudios.com/) are free, with everything included, and they stay free. There are no ads.
 
-A Google Play version is planned and is not out yet. It will be free to install, with some limits that ease as you level up. **Questline Plus**, a one-time purchase of $9.99 with no subscription, will open everything there and is how you can support Questline. It is not on sale yet. [See what Plus adds](https://questline.azublazestudios.com/#pricing).
+Your device may warn you when you install them, because they do not come from a store. The [install steps](#install) say what to do.
+
+Official versions for Google Play and the Microsoft Store are planned and are not out yet. They will be free to install, with some limits that ease as you level up. **Questline Plus**, a one-time purchase of $9.99 with no subscription, will open everything there and is how you can support Questline. It is not on sale yet. [See what Plus adds](https://questline.azublazestudios.com/#pricing).
 
 ## Report a bug
 
