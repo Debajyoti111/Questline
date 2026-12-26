@@ -36,7 +36,7 @@ Windows 10 or 11 (64-bit), or a phone or tablet with Android 10 or newer.
 - **It is stored on your device** and works offline. There is no Questline server.
 - **Sync over Wi-Fi.** Scan a QR code and two devices on the same network sync directly.
 - **Sync online if you want to,** through your own Google Drive, Supabase or Firebase. On Android this is part of Questline Plus, and the beta has it for free. Your content is encrypted before it leaves your device.
-- **Let an AI assistant help, if you choose.** On Windows you can connect one, such as Claude, to work with your tasks and notes. It is off until you turn it on.
+- **Let an AI assistant help, if you choose.** On Windows you can connect one, such as Claude, to work with your tasks and notes. It is off until you turn it on. This is paused from beta 16, until Plus benefits come to Windows.
 
 ## Install
 
