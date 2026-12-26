@@ -1129,6 +1129,198 @@ h1 {
   margin-bottom: 10px;
 }
 
+/* ---- levels ---- */
+.levels {
+  padding-block: clamp(100px, 12vh, 170px);
+}
+.climb {
+  --x: 88%;
+  position: relative;
+  height: clamp(300px, 34vw, 440px);
+}
+.climb svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.climb path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.climb .climb-bed {
+  stroke: var(--line);
+  stroke-width: 10;
+}
+.climb .climb-line {
+  stroke: url(#climb-line);
+  stroke-width: 7;
+}
+.climb .climb-hill {
+  fill: url(#climb-hill);
+}
+.climb-lit {
+  clip-path: inset(-10px calc(100% - var(--x)) 0 0);
+}
+.climber {
+  position: absolute;
+  left: var(--x);
+  top: 20.4%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+/* Each camp stands on the road: `left` matches `across` in scenes.js. */
+.camps li {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  width: 150px;
+  margin-left: -75px;
+  text-align: center;
+  line-height: 1.3;
+  font-weight: 600;
+  text-shadow: 0 0 12px var(--surface);
+}
+.camps li:nth-child(1) {
+  left: 30%;
+  top: calc(71.5% - 40px);
+}
+.camps li:nth-child(2) {
+  left: 60%;
+  top: calc(45% - 40px);
+}
+.camps li:nth-child(3) {
+  left: 88%;
+  top: calc(20.4% - 40px);
+}
+.camps b {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 80px;
+  margin-bottom: 6px;
+  background: var(--line);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  font:
+    900 26px/1 Orbitron,
+    sans-serif;
+  text-shadow: none;
+}
+.camps .got b {
+  background: var(--pink);
+  color: var(--surface);
+}
+.camps small {
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 400;
+}
+.climb-panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 5fr) minmax(0, 4fr);
+  align-items: center;
+  gap: 24px clamp(24px, 4vw, 64px);
+  margin-top: 28px;
+  padding: clamp(20px, 2.8vw, 40px);
+  background: var(--surface);
+  clip-path: var(--cut-lg);
+}
+.climb-level {
+  font-weight: 600;
+  line-height: 1;
+}
+.climb-level b {
+  display: block;
+  min-width: 2ch;
+  margin-top: 6px;
+  font:
+    900 clamp(72px, 8vw, 120px) / 1 Orbitron,
+    sans-serif;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.slots {
+  --c: var(--cyan);
+}
+.slots.pink {
+  --c: var(--pink);
+}
+.slots h3 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+.slots h3 b {
+  color: var(--c);
+}
+.slots ul {
+  display: flex;
+  gap: 10px;
+}
+.slots li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1 1 0;
+  max-width: 84px;
+  height: 76px;
+  background: var(--next);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+.slots li.has {
+  background: var(--c);
+  color: var(--surface);
+}
+/* A diary has a spine. */
+.slots.pink li.has {
+  background: linear-gradient(90deg, #b83a95 12px, var(--c) 12px);
+}
+.climb-ctl {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-weight: 600;
+}
+.climb-ctl span {
+  min-width: 4em;
+  font-variant-numeric: tabular-nums;
+}
+.climb-ctl input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  margin: 0;
+  accent-color: var(--pink);
+}
+.climb-note {
+  margin-top: 18px;
+  font-size: 16px;
+  text-shadow: 0 0 12px var(--surface);
+}
+@keyframes slot-pop {
+  from {
+    transform: scale(0.2) rotate(-40deg);
+  }
+}
+@keyframes climber-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.live .climber {
+  animation: climber-turn 5s linear infinite;
+}
+.live .slots li.has[data-level],
+.live .camps .got b {
+  animation: slot-pop 0.5s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
 /* ---- pricing ---- */
 .pricing {
   padding-block: clamp(100px, 12vh, 170px);
@@ -1202,6 +1394,10 @@ h1 {
 }
 .free .trail-stops path {
   fill: var(--cyan);
+}
+/* The three projects a free user earns by levelling up. */
+.free .trail-stops .later {
+  fill: var(--surface);
 }
 .trail-hex path:first-child {
   fill: var(--gold);
@@ -1339,6 +1535,9 @@ h1 {
   color: var(--muted);
   font-size: 15px;
   font-weight: 400;
+}
+.versus td small {
+  color: inherit;
 }
 .versus thead tr > th {
   padding-block: 28px 18px;
@@ -1799,6 +1998,32 @@ details p {
   }
   .plus .perks {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .camps li {
+    width: 88px;
+    margin-left: -44px;
+    font-size: 15px;
+  }
+  .camps b {
+    width: 54px;
+    height: 60px;
+    font-size: 20px;
+  }
+  .climb-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .climb-level {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .climb-level b {
+    margin: 0;
+    font-size: 64px;
+  }
+  .slots li {
+    height: 58px;
   }
   .free .price {
     font-size: clamp(52px, 19vw, 110px);
