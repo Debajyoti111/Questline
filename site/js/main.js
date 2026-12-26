@@ -390,7 +390,7 @@ $('tip-open').addEventListener('click', (e) => {
   const frame = document.createElement('iframe');
   frame.title = 'Tip box from BuyATreat';
   frame.allow = 'payment';
-  frame.src = 'https://buyatreat.com/widget/azublazestudios';
+  frame.src = 'https://buyatreat.com/widget/azublazestudios?theme=light';
   // A blocked frame gives no reliable error, so the way round it is always there.
   const around = document.createElement('p');
   around.className = 'tip-small';
