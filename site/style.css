@@ -1633,6 +1633,28 @@ h1 {
   font-size: 16px;
   color: var(--muted);
 }
+.all-free {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 32px);
+  margin-top: 20px;
+  padding: clamp(18px, 2.4vw, 32px);
+  background: var(--next);
+  clip-path: var(--cut-lg);
+}
+.all-free svg {
+  width: 56px;
+  fill: var(--cyan);
+}
+.all-free h3 {
+  font:
+    800 clamp(20px, 2vw, 28px) / 1.2 Orbitron,
+    sans-serif;
+}
+.all-free p {
+  margin-top: 6px;
+}
 .versus {
   width: 100%;
   margin-top: 20px;
@@ -2077,6 +2099,12 @@ details p {
   }
 }
 @media (max-width: 640px) {
+  .all-free {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .all-free .btn {
+    grid-column: 1 / -1;
+  }
   body {
     font-size: 17px;
   }
