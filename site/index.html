@@ -458,6 +458,85 @@
         </ul>
       </section>
 
+      <section class="levels" id="levels" data-stop data-dim="0.4" data-sun="-0.25">
+        <div class="wrap">
+          <div class="split">
+            <h2 data-letters>Earn more room</h2>
+            <p>
+              In the free version, levels are worth something. You start with 2 projects and a diary,
+              and get one more of each at levels 10, 20 and 30.
+            </p>
+          </div>
+          <div class="climb" id="climb">
+            <svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+              <path class="climb-bed" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40" />
+            </svg>
+            <svg class="climb-lit" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="climb-line" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#5ef2ff" />
+                  <stop offset="1" stop-color="#ff5fd2" />
+                </linearGradient>
+                <linearGradient id="climb-hill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#ff5fd2" stop-opacity="0.55" />
+                  <stop offset="1" stop-color="#5ef2ff" stop-opacity="0.05" />
+                </linearGradient>
+              </defs>
+              <path class="climb-hill" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40V400H0Z" />
+              <path class="climb-line" id="climb-line-lit" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40" />
+            </svg>
+            <i class="climber" id="climber"></i>
+            <ol class="camps" id="camps">
+              <li class="got" data-day="7" data-level="10">
+                <b>10</b><span>+1 project</span><span>+1 diary</span><small>7 days</small>
+              </li>
+              <li class="got" data-day="23" data-level="20">
+                <b>20</b><span>+1 project</span><span>+1 diary</span><small>23 days</small>
+              </li>
+              <li class="got" data-day="45" data-level="30">
+                <b>30</b><span>+1 project</span><span>+1 diary</span><small>45 days</small>
+              </li>
+            </ol>
+          </div>
+          <div class="climb-panel">
+            <p class="climb-level">Level <b id="climb-level">30</b></p>
+            <div class="slots">
+              <h3>Projects <b id="climb-projects">5</b></h3>
+              <ul id="slots-projects">
+                  <li class="has"></li>
+                  <li class="has"></li>
+                  <li data-level="10" class="has"><span>Lv 10</span></li>
+                  <li data-level="20" class="has"><span>Lv 20</span></li>
+                  <li data-level="30" class="has"><span>Lv 30</span></li>
+              </ul>
+            </div>
+            <div class="slots pink">
+              <h3>Diaries <b id="climb-diaries">4</b></h3>
+              <ul id="slots-diaries">
+                  <li class="has"></li>
+                  <li data-level="10" class="has"><span>Lv 10</span></li>
+                  <li data-level="20" class="has"><span>Lv 20</span></li>
+                  <li data-level="30" class="has"><span>Lv 30</span></li>
+              </ul>
+            </div>
+            <label class="climb-ctl" id="climb-ctl"
+              ><span id="climb-day">Day 45</span
+              ><input
+                type="range"
+                id="climb-in"
+                min="0"
+                max="45"
+                value="45"
+                aria-label="Days of reaching the daily XP limit"
+            /></label>
+          </div>
+          <p class="climb-note">
+            That is the pace if you reach the daily limit of 100 XP every day. Take it slower and the
+            rewards are the same. While Questline is in beta, everything is open from the start.
+          </p>
+        </div>
+      </section>
+
       <section class="pricing" id="pricing" data-stop data-dim="0.45" data-sun="0.2">
         <div class="wrap">
           <div class="split">
@@ -480,19 +559,21 @@
                 <g class="trail-stops">
                   <path d="M34 55l13 13-13 13-13-13z" />
                   <path d="M100 27l13 13-13 13-13-13z" />
-                  <path d="M160 53l13 13-13 13-13-13z" />
-                  <path d="M225 70l13 13-13 13-13-13z" />
-                  <path class="trail-end" d="M330 46l13 13-13 13-13-13z" />
+                  <path class="later" d="M160 53l13 13-13 13-13-13z" />
+                  <path class="later" d="M225 70l13 13-13 13-13-13z" />
+                  <path class="later trail-end" d="M330 46l13 13-13 13-13-13z" />
                 </g>
               </svg>
               <h3>Free</h3>
               <p class="price">$0</p>
               <p class="price-note">For everyday use, and it stays free</p>
               <ul class="perks">
-                <li>Up to 5 projects</li>
+                <li>2 projects and a diary to start</li>
+                <li><a href="#levels">Level up</a> to 5 projects and 4 diaries</li>
                 <li>Unlimited tasks and habits</li>
-                <li>Reminders, alarms, notes and a diary</li>
+                <li>Reminders, alarms and notes</li>
                 <li>XP, levels and streaks</li>
+                <li>3 avatars, and more up to level 50</li>
                 <li>Sync over your own Wi-Fi</li>
                 <li>Backups and export</li>
               </ul>
@@ -536,6 +617,10 @@
                 <li>Handwriting into text</li>
                 <li>The Minimal style as well as Neon</li>
                 <li>Your whole year of activity</li>
+                <li>More than one profile</li>
+                <li>60 MB for files and pictures</li>
+                <li>Every avatar and frame at once</li>
+                <li>Your own profile picture</li>
               </ul>
               <p class="small-print">
                 Plus will be sold on Google Play for Android first, and for Windows later. The price
@@ -582,13 +667,28 @@
               </tr>
               <tr>
                 <th scope="row">Projects</th>
-                <td>5</td>
+                <td>2 to 5<small>as you level up</small></td>
                 <td>No limit</td>
               </tr>
               <tr>
                 <th scope="row">Diaries</th>
+                <td>1 to 4<small>as you level up</small></td>
+                <td>No limit</td>
+              </tr>
+              <tr>
+                <th scope="row">Profiles</th>
                 <td>1</td>
                 <td>No limit</td>
+              </tr>
+              <tr>
+                <th scope="row">Avatars and frames</th>
+                <td>3 avatars<small>more up to level 50</small></td>
+                <td>All at once, with animated ones</td>
+              </tr>
+              <tr>
+                <th scope="row">Your own profile picture</th>
+                <td><i class="no"></i><span class="sr">Not included</span></td>
+                <td><i class="yes"></i><span class="sr">Included</span></td>
               </tr>
               <tr>
                 <th scope="row">Files and pictures</th>
@@ -700,7 +800,9 @@
               <p>
                 Yes. The app is free, has no ads, and the beta includes everything. Later, an
                 optional one-time purchase, Questline Plus, will cover extras such as online sync and
-                more than 5 projects. <a href="#pricing">See the price and what you get</a>.
+                projects without a limit. The free version will start with 2 projects and a diary, and
+                gain more <a href="#levels">as you level up</a>.
+                <a href="#pricing">See the price and what you get</a>.
               </p>
             </details>
             <details>

@@ -893,6 +893,130 @@ export function devices({ $, motion, pointer, clamp, fx }) {
   };
 }
 
+// ---------------------------------------------------------------- levels that give more room
+export function levels({ $, fx, INK, motion, clamp, world, now, view }) {
+  const stage = $('climb');
+  const slide = $('climb-in');
+  const climber = $('climber');
+  const camps = [...$('camps').children].map((el) => ({
+    el,
+    day: Number(el.dataset.day),
+    level: Number(el.dataset.level),
+  }));
+  const last = camps.at(-1);
+  const slots = ['projects', 'diaries'].map((name) => ({
+    count: $(`climb-${name}`),
+    tiles: [...$(`slots-${name}`).children].map((el) => ({
+      el,
+      level: Number(el.dataset.level ?? 1),
+    })),
+  }));
+  // The road as [across, down], both 0..1, so a level finds its place on it.
+  const line = $('climb-line-lit');
+  const long = line.getTotalLength();
+  const road = Array.from({ length: 121 }, (_, i) => {
+    const p = line.getPointAtLength((long * i) / 120);
+    return [p.x / 1200, p.y / 400];
+  });
+  const heightAt = (x) => {
+    const i = Math.max(
+      1,
+      road.findIndex((p) => p[0] >= x),
+    );
+    const [a, b] = [road[i - 1], road[i]];
+    return mix(a[1], b[1], clamp((x - a[0]) / (b[0] - a[0] || 1)));
+  };
+  // The camps stand at 30, 60 and 88 percent; style.css places them there too.
+  const across = [0.03, 0.3, 0.6, 0.88];
+
+  let day = Number(slide.value);
+  let shown = -1;
+  let play = null;
+  let touched = false;
+
+  /** Where a day is: the level, and how far along the road. */
+  function at(d) {
+    const i = Math.min(
+      camps.findIndex((c) => d <= c.day),
+      camps.length - 1,
+    );
+    const from = i ? camps[i - 1] : { day: 0, level: 1 };
+    const k = clamp((d - from.day) / (camps[i].day - from.day));
+    return {
+      level: Math.floor(mix(from.level, camps[i].level, k) + 1e-6),
+      x: mix(across[i], across[i + 1], k),
+    };
+  }
+
+  function paint(cheer) {
+    const { level, x } = at(day);
+    stage.style.setProperty('--x', `${String(x * 100)}%`);
+    climber.style.top = `${String(heightAt(x) * 100)}%`;
+    $('climb-day').textContent = `Day ${String(Math.round(day))}`;
+    slide.setAttribute('aria-valuetext', `Day ${slide.value}, level ${String(level)}`);
+    if (level === shown) return;
+    const before = shown;
+    shown = level;
+    $('climb-level').textContent = String(level);
+    for (const { count, tiles } of slots) {
+      for (const t of tiles) t.el.classList.toggle('has', level >= t.level);
+      count.textContent = String(tiles.filter((t) => level >= t.level).length);
+    }
+    for (const c of camps) {
+      const got = level >= c.level;
+      c.el.classList.toggle('got', got);
+      if (!cheer || !got || before >= c.level) continue;
+      const p = middle(c.el.querySelector('b'));
+      const top = c === last;
+      fx.burst(p.x, p.y, { n: top ? 90 : 46, power: top ? 1000 : 700 });
+      fx.label(p.x, p.y - 26, `Level ${String(c.level)}`, INK.gold);
+      world()?.shock(...toWorld(p.x, p.y), now(), top ? 1.7 : 1.1);
+      if (!top) continue;
+      fx.party();
+      view.warp = 0.8;
+    }
+  }
+
+  slide.addEventListener('input', () => {
+    touched = true;
+    play = null;
+    if (motion.on) return;
+    day = Number(slide.value);
+    paint(false);
+  });
+  paint(false);
+
+  return {
+    motion(on) {
+      if (on && !touched) slide.value = '0';
+      if (!on && !touched) slide.value = String(last.day);
+      play = null;
+      day = Number(slide.value);
+      paint(false);
+    },
+    frame(dt) {
+      if (!visible(stage)) return;
+      // It climbs once by itself, until someone takes the slider.
+      if (!touched && !play && day === 0 && middle(stage).y < innerHeight * 0.8) play = { t: 0 };
+      if (play) {
+        play.t += dt / 6;
+        slide.value = String(Math.round(clamp(play.t) * last.day));
+        day = clamp(play.t) * last.day;
+        paint(true);
+        if (play.t >= 1) {
+          play = null;
+          touched = true;
+        }
+        return;
+      }
+      const to = Number(slide.value);
+      if (day === to) return;
+      day = Math.abs(to - day) < 0.05 ? to : mix(day, to, 1 - Math.exp(-dt * 9));
+      paint(true);
+    },
+  };
+}
+
 // ---------------------------------------------------------------- free and Plus
 export function pricing({ $, fx, INK, motion, world, now, view }) {
   const [free, plus] = $('tiers').children;

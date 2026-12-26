@@ -61,7 +61,7 @@ Questline is not in the Google Play Store or the Microsoft Store yet. Download i
 
 The app is free and has no ads, and during the beta everything in it is free.
 
-**Questline Plus** will be an optional upgrade that you buy once for $9.99 and keep for life, with no subscription. It is not on sale yet. When it is, the free version will still have unlimited tasks and habits, notes, reminders, Wi-Fi sync, backups, up to 5 projects and 1 diary. Plus will add online sync, handwriting into text, and projects and diaries without a limit. [Compare the two](https://questline.azublazestudios.com/#pricing).
+**Questline Plus** will be an optional upgrade that you buy once for $9.99 and keep for life, with no subscription. It is not on sale yet. When it is, the free version will still have unlimited tasks and habits, notes, reminders, Wi-Fi sync and backups. It will start with 2 projects and 1 diary, and gain one more of each at levels 10, 20 and 30. Plus will add online sync, handwriting into text, more than one profile, every avatar and frame at once, your own profile picture, and projects and diaries without a limit. [Compare the two](https://questline.azublazestudios.com/#pricing).
 
 ## Report a bug
 
