@@ -40,7 +40,7 @@ Windows 10 or 11 (64-bit), or a phone or tablet with Android 10 or newer.
 
 ## Install
 
-**Windows** (experimental build, still a work in progress)
+**Windows**
 
 1. Open `Questline-Setup.exe`.
 2. If Windows says it protected your PC, choose **More info**, then **Run anyway**. The beta is not code-signed yet.
