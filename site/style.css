@@ -1665,6 +1665,19 @@ h1 {
   font-size: 15px;
   font-weight: 400;
 }
+.versus caption small {
+  max-width: 34em;
+  margin-top: 8px;
+  font:
+    400 16px / 1.45 Oxanium,
+    sans-serif;
+}
+.versus thead small {
+  margin-top: 6px;
+  font:
+    400 14px / 1.25 Oxanium,
+    sans-serif;
+}
 .versus td small {
   color: inherit;
 }
