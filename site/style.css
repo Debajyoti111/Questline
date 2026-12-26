@@ -1321,6 +1321,135 @@ h1 {
   animation: slot-pop 0.5s cubic-bezier(0.3, 1.7, 0.5, 1);
 }
 
+/* ---- avatars and frames ---- */
+.looks {
+  padding-block: clamp(100px, 12vh, 170px);
+}
+.look-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+}
+.look-stage {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.look-now {
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 1;
+  perspective: 900px;
+}
+.look-now::before {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  background: radial-gradient(closest-side, rgb(94 242 255 / 0.5), transparent);
+}
+.look-now.is-plus::before {
+  background: radial-gradient(closest-side, rgb(255 196 107 / 0.6), transparent);
+}
+.look-now img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The art's own measure: the picture is a circle of 92 in a frame of 136. */
+#look-avatar {
+  inset: 16.2%;
+  width: 67.6%;
+  height: 67.6%;
+  border-radius: 50%;
+}
+.look-name {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  text-shadow: 0 0 14px var(--surface);
+}
+.look-name b {
+  font:
+    900 clamp(22px, 2.2vw, 30px) / 1.1 Orbitron,
+    sans-serif;
+}
+.look-sets {
+  display: grid;
+  gap: 20px;
+}
+.look-set {
+  --c: var(--cyan);
+  padding: clamp(18px, 2.4vw, 32px);
+  background: var(--surface);
+  clip-path: var(--cut-lg);
+}
+.look-set.plus-set {
+  --c: var(--gold);
+  background: #171024;
+}
+.look-set h3 {
+  font:
+    800 clamp(20px, 1.9vw, 26px) / 1.2 Orbitron,
+    sans-serif;
+  color: var(--c);
+}
+.look-set p {
+  margin-top: 6px;
+}
+.look-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.look-list button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  padding: 8px 4px 10px;
+  background: var(--raised);
+  line-height: 1.25;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.look-list button:hover {
+  background: var(--next);
+}
+.look-list button[aria-pressed='true'] {
+  background: var(--c);
+  color: var(--surface);
+}
+.look-list button:focus-visible {
+  outline-offset: -4px;
+}
+.look-list button[aria-pressed='true']:focus-visible {
+  outline-color: var(--surface);
+}
+.look-list img {
+  width: 68px;
+  height: 68px;
+  margin-bottom: 6px;
+  transition: transform 0.35s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+.look-list.avatars img {
+  border-radius: 50%;
+}
+.live .look-list button:hover img {
+  transform: scale(1.12) rotate(-6deg);
+}
+.look-list span {
+  font-size: 15px;
+  color: var(--muted);
+}
+.look-list [aria-pressed='true'] span {
+  color: inherit;
+}
+
 /* ---- pricing ---- */
 .pricing {
   padding-block: clamp(100px, 12vh, 170px);
@@ -1922,9 +2051,25 @@ details p {
   .logs-copy,
   .logs-grid,
   .tiers,
+  .look-grid,
   .steps,
   .faq {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .look-stage {
+    z-index: 1;
+    top: 70px;
+    grid-template-columns: 116px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    justify-items: start;
+    padding: 8px 14px;
+    background: var(--next);
+    clip-path: var(--cut);
+    text-align: left;
+  }
+  .look-name {
+    margin: 0;
   }
   .facts {
     grid-template-columns: minmax(0, 1fr);

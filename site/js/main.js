@@ -3,7 +3,7 @@
 import { createFx, INK } from './fx.js';
 import { createLetters } from './letters.js';
 import { createWorld } from './world.js';
-import { hero, day, habits, board, logs, devices, levels, pricing, gates } from './scenes.js';
+import { hero, day, habits, board, logs, devices, levels, looks, pricing, gates } from './scenes.js';
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -41,11 +41,17 @@ $('world').addEventListener('webglcontextlost', () => {
   $('world').hidden = true;
 });
 
-// ---- XP, by the app's own rule: level = floor(sqrt(xp / 100)) + 1 ----
+// ---- XP, by the app's own curve: 700 XP is level 10 and 4500 XP is level 30 ----
 const earned = new Set();
 let xp = 0;
 let shownXp = 0;
-const levelOf = (n) => Math.floor(Math.sqrt(n / 100)) + 1;
+const STEEPNESS = Math.log(4500 / 700) / Math.log(29 / 9);
+const startOf = (level) => Math.round(700 * ((level - 1) / 9) ** STEEPNESS);
+const levelOf = (n) => {
+  let level = 1;
+  while (n >= startOf(level + 1)) level++;
+  return level;
+};
 const hud = $('hud');
 const hudAt = () => {
   const b = hud.getBoundingClientRect();
@@ -56,11 +62,11 @@ function showXp() {
   const before = levelOf(shownXp);
   shownXp = xp;
   const level = levelOf(xp);
-  const base = (level - 1) ** 2 * 100;
+  const base = startOf(level);
   $('level').textContent = String(level);
   $('xp').textContent = String(xp);
   hud.querySelector('.hud-fill').style.strokeDasharray =
-    `${String((xp - base) / (level ** 2 * 100 - base))} 1`;
+    `${String((xp - base) / (startOf(level + 1) - base))} 1`;
   if (xp)
     $('run').textContent =
       `You earned ${String(xp)} XP on the way here. Pick your device and earn the real thing.`;
@@ -69,7 +75,8 @@ function showXp() {
       duration: 320,
       easing: 'ease-out',
     });
-  if (level > before)
+  // The first levels come quickly, so only some of them stop the show.
+  if (before === 1 ? level > 1 : Math.floor(level / 5) > Math.floor(before / 5))
     celebrate(String(level), `Level ${String(level)}`, 'You level up the same way in the app.');
 }
 
@@ -211,7 +218,7 @@ const app = {
 };
 const letters = [...document.querySelectorAll('[data-letters]')].map(createLetters);
 app.letters = letters;
-const scenes = [hero, day, habits, board, logs, devices, levels, pricing, gates].map((s) => s(app)).filter(Boolean);
+const scenes = [hero, day, habits, board, logs, devices, levels, looks, pricing, gates].map((s) => s(app)).filter(Boolean);
 
 let last = 0;
 let running = false;

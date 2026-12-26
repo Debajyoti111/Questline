@@ -1017,6 +1017,78 @@ export function levels({ $, fx, INK, motion, clamp, world, now, view }) {
   };
 }
 
+// ---------------------------------------------------------------- avatars and frames
+export function looks({ $, fx, INK, motion }) {
+  const stage = $('look-now');
+  const buttons = [...$('look-sets').querySelectorAll('button')];
+  const of = (kind) => buttons.filter((b) => b.dataset.look === kind);
+  const kinds = { avatar: of('avatar'), frame: of('frame') };
+  const worn = (kind) => kinds[kind].find((b) => b.getAttribute('aria-pressed') === 'true');
+  const pictures = [...document.querySelectorAll('.looks img')];
+  const text = (b, tag) => b.querySelector(tag).textContent;
+  const need = (b) => text(b, 'span');
+  let touched = false;
+  let wait = 2.4;
+
+  function wear(button, spin) {
+    const kind = button.dataset.look;
+    for (const b of kinds[kind]) b.setAttribute('aria-pressed', String(b === button));
+    const shown = $(`look-${kind}`);
+    shown.src = button.querySelector('img').src;
+    const both = [worn('avatar'), worn('frame')];
+    $('look-names').textContent = both.map((b) => text(b, 'b')).join(' and ');
+    const levels = both.map((b) => (need(b) === 'Start' ? 1 : Number(need(b).slice(6))));
+    const plus = both.some((b) => need(b) === 'Plus');
+    const level = Math.max(...levels);
+    $('look-need').textContent = plus
+      ? 'With Plus, at any level'
+      : level === 1
+        ? 'Free from the start'
+        : `Free at level ${String(level)}`;
+    stage.classList.toggle('is-plus', plus);
+    if (!motion.on || !spin) return;
+    shown.animate(
+      kind === 'avatar'
+        ? [{ transform: 'rotateY(-180deg) scale(0.7)' }, { transform: 'none' }]
+        : [{ transform: 'scale(1.7) rotate(120deg)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+      { duration: 520, easing: 'cubic-bezier(0.2, 1.5, 0.4, 1)' },
+    );
+  }
+
+  for (const b of buttons)
+    b.addEventListener('click', () => {
+      touched = true;
+      wear(b, true);
+      if (!motion.on || !visible(stage)) return;
+      const c = middle(stage);
+      fx.burst(c.x, c.y, {
+        n: need(b) === 'Plus' ? 60 : 34,
+        power: 760,
+        color: need(b) === 'Plus' ? INK.gold : INK.cyan,
+      });
+    });
+
+  return {
+    motion(on) {
+      // Each picture carries a still version of itself under this name.
+      for (const p of pictures) {
+        const src = p.getAttribute('src').replace('#still', '');
+        p.setAttribute('src', on ? src : `${src}#still`);
+      }
+    },
+    frame(dt) {
+      if (touched || !visible(stage)) return;
+      wait -= dt;
+      if (wait > 0) return;
+      wait = 1.5;
+      // It tries things on by itself, one at a time, until someone picks.
+      const kind = Math.random() < 0.6 ? 'avatar' : 'frame';
+      const others = kinds[kind].filter((b) => b !== worn(kind));
+      wear(others[Math.floor(Math.random() * others.length)], true);
+    },
+  };
+}
+
 // ---------------------------------------------------------------- free and Plus
 export function pricing({ $, fx, INK, motion, world, now, view }) {
   const [free, plus] = $('tiers').children;
