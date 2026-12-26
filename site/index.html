@@ -452,10 +452,349 @@
             <h3>Sync if you want it</h3>
             <p>
               Copy your data between devices on the same Wi-Fi, or keep them in step through your
-              own Google Drive. Both are encrypted. Drive sync will be part of Plus.
+              own Google Drive. Both are encrypted. On Android, Drive sync
+              is part of Plus, and the beta has it for free.
             </p>
           </li>
         </ul>
+      </section>
+
+      <section class="levels" id="levels" data-stop data-dim="0.4" data-sun="-0.25">
+        <div class="wrap">
+          <div class="split">
+            <h2 data-letters>Earn more room</h2>
+            <p>
+              In the free version, levels are worth something. You start with 2 projects and a diary,
+              and get one more of each at levels 10, 20 and 30.
+            </p>
+          </div>
+          <div class="climb" id="climb">
+            <svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+              <path class="climb-bed" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40" />
+            </svg>
+            <svg class="climb-lit" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="climb-line" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#5ef2ff" />
+                  <stop offset="1" stop-color="#ff5fd2" />
+                </linearGradient>
+                <linearGradient id="climb-hill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#ff5fd2" stop-opacity="0.55" />
+                  <stop offset="1" stop-color="#5ef2ff" stop-opacity="0.05" />
+                </linearGradient>
+              </defs>
+              <path class="climb-hill" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40V400H0Z" />
+              <path class="climb-line" id="climb-line-lit" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40" />
+            </svg>
+            <i class="climber" id="climber"></i>
+            <ol class="camps" id="camps">
+              <li class="got" data-day="7" data-level="10">
+                <b>10</b><span>+1 project</span><span>+1 diary</span><small>7 days</small>
+              </li>
+              <li class="got" data-day="23" data-level="20">
+                <b>20</b><span>+1 project</span><span>+1 diary</span><small>23 days</small>
+              </li>
+              <li class="got" data-day="45" data-level="30">
+                <b>30</b><span>+1 project</span><span>+1 diary</span><small>45 days</small>
+              </li>
+            </ol>
+          </div>
+          <div class="climb-panel">
+            <p class="climb-level">Level <b id="climb-level">30</b></p>
+            <div class="slots">
+              <h3>Projects <b id="climb-projects">5</b></h3>
+              <ul id="slots-projects">
+                  <li class="has"></li>
+                  <li class="has"></li>
+                  <li data-level="10" class="has"><span>Lv 10</span></li>
+                  <li data-level="20" class="has"><span>Lv 20</span></li>
+                  <li data-level="30" class="has"><span>Lv 30</span></li>
+              </ul>
+            </div>
+            <div class="slots pink">
+              <h3>Diaries <b id="climb-diaries">4</b></h3>
+              <ul id="slots-diaries">
+                  <li class="has"></li>
+                  <li data-level="10" class="has"><span>Lv 10</span></li>
+                  <li data-level="20" class="has"><span>Lv 20</span></li>
+                  <li data-level="30" class="has"><span>Lv 30</span></li>
+              </ul>
+            </div>
+            <label class="climb-ctl" id="climb-ctl"
+              ><span id="climb-day">Day 45</span
+              ><input
+                type="range"
+                id="climb-in"
+                min="0"
+                max="45"
+                value="45"
+                aria-label="Days of reaching the daily XP limit"
+            /></label>
+          </div>
+          <p class="climb-note">
+            That is the pace if you reach the daily limit of 100 XP every day. Take it slower and the
+            rewards are the same. In the Android beta from this website, everything is open from the
+            start.
+          </p>
+        </div>
+      </section>
+
+      <section class="looks" id="looks" data-stop data-dim="0.4" data-sun="0.35">
+        <div class="wrap">
+          <div class="split">
+            <h2 data-letters>Find your look</h2>
+            <p>
+              Start with 3 avatars. Earn 12 more, and 9 frames, on the way to level 50. Pick any to try
+              it on.
+            </p>
+          </div>
+          <div class="look-grid">
+            <div class="look-stage">
+              <div class="look-now" id="look-now" aria-hidden="true">
+                <img id="look-avatar" src="looks/avatar-ember.svg" width="100" height="100" alt="" />
+                <img id="look-frame" src="looks/frame-orbit.svg" width="136" height="136" alt="" />
+              </div>
+              <p class="look-name"><b id="look-names">Ember and Orbit</b><span id="look-need">Free at level 50</span></p>
+            </div>
+            <div class="look-sets" id="look-sets">
+              <div class="look-set">
+                <h3>Free, earned by levelling up</h3>
+                <p>Ember and Orbit at level 50 are animated.</p>
+                <ul class="look-list avatars">
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-kira.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Kira</b><span>Start</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-yuki.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Yuki</b><span>Start</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-ren.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Ren</b><span>Start</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-pip.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Pip</b><span>Level 2</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-sora.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Sora</b><span>Level 5</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-bolt.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Bolt</b><span>Level 8</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-mika.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Mika</b><span>Level 13</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-kit.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Kit</b><span>Level 17</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-jin.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Jin</b><span>Level 22</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-cosmo.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Cosmo</b><span>Level 26</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-boo.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Boo</b><span>Level 31</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-onyx.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Onyx</b><span>Level 35</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-drake.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Drake</b><span>Level 41</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-valor.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Valor</b><span>Level 46</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="true">
+                      <img src="looks/avatar-ember.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Ember</b><span>Level 50</span>
+                    </button>
+                  </li>
+                </ul>
+                <ul class="look-list frames">
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="false">
+                      <img src="looks/frame-circuit.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Circuit</b><span>Level 3</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="false">
+                      <img src="looks/frame-laurel.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Laurel</b><span>Level 7</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="false">
+                      <img src="looks/frame-thorns.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Thorns</b><span>Level 11</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="false">
+                      <img src="looks/frame-stardust.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Stardust</b><span>Level 19</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="false">
+                      <img src="looks/frame-runes.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Runes</b><span>Level 24</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="false">
+                      <img src="looks/frame-crystal.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Crystal</b><span>Level 33</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="false">
+                      <img src="looks/frame-crown.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Crown</b><span>Level 38</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="false">
+                      <img src="looks/frame-wings.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Wings</b><span>Level 45</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="true">
+                      <img src="looks/frame-orbit.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Orbit</b><span>Level 50</span>
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="look-set plus-set">
+                <h3>Only in Plus, all animated</h3>
+                <p>
+                  Plus opens all 22 avatars and 14 frames at once, at any level. It also lets you use
+                  your own picture.
+                </p>
+                <ul class="look-list avatars">
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-ronin.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Ronin</b><span>Plus</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-seraph.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Seraph</b><span>Plus</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-nova.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Nova</b><span>Plus</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-tide.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Tide</b><span>Plus</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-glitch.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Glitch</b><span>Plus</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-luna.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Luna</b><span>Plus</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="avatar" aria-pressed="false">
+                      <img src="looks/avatar-kage.svg" width="100" height="100" loading="lazy" alt="" />
+                      <b>Kage</b><span>Plus</span>
+                    </button>
+                  </li>
+                </ul>
+                <ul class="look-list frames">
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="false">
+                      <img src="looks/frame-aurora.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Aurora</b><span>Plus</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="false">
+                      <img src="looks/frame-flames.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Flames</b><span>Plus</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="false">
+                      <img src="looks/frame-voltage.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Voltage</b><span>Plus</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="false">
+                      <img src="looks/frame-blossom.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Blossom</b><span>Plus</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-look="frame" aria-pressed="false">
+                      <img src="looks/frame-pulse.svg" width="136" height="136" loading="lazy" alt="" />
+                      <b>Pulse</b><span>Plus</span>
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="pricing" id="pricing" data-stop data-dim="0.45" data-sun="0.2">
@@ -464,8 +803,8 @@
             <h2 data-letters>Free goes far</h2>
             <p>
               The app is free and has no ads. Questline Plus is an optional upgrade that you buy
-              once, for bigger plans and more devices. It is not on sale yet, and until then the beta
-              includes all of it for free.
+              once, for bigger plans. It comes to Android first and is not on sale yet. Until then, the
+              Android beta includes all of it for free.
             </p>
           </div>
           <div class="tiers" id="tiers">
@@ -480,19 +819,21 @@
                 <g class="trail-stops">
                   <path d="M34 55l13 13-13 13-13-13z" />
                   <path d="M100 27l13 13-13 13-13-13z" />
-                  <path d="M160 53l13 13-13 13-13-13z" />
-                  <path d="M225 70l13 13-13 13-13-13z" />
-                  <path class="trail-end" d="M330 46l13 13-13 13-13-13z" />
+                  <path class="later" d="M160 53l13 13-13 13-13-13z" />
+                  <path class="later" d="M225 70l13 13-13 13-13-13z" />
+                  <path class="later trail-end" d="M330 46l13 13-13 13-13-13z" />
                 </g>
               </svg>
               <h3>Free</h3>
               <p class="price">$0</p>
               <p class="price-note">For everyday use, and it stays free</p>
               <ul class="perks">
-                <li>Up to 5 projects</li>
+                <li>2 projects and a diary to start</li>
+                <li><a href="#levels">Level up</a> to 5 projects and 4 diaries</li>
                 <li>Unlimited tasks and habits</li>
-                <li>Reminders, alarms, notes and a diary</li>
+                <li>Reminders, alarms and notes</li>
                 <li>XP, levels and streaks</li>
+                <li>3 <a href="#looks">avatars</a>, then 12 more and 9 frames to earn</li>
                 <li>Sync over your own Wi-Fi</li>
                 <li>Backups and export</li>
               </ul>
@@ -536,10 +877,16 @@
                 <li>Handwriting into text</li>
                 <li>The Minimal style as well as Neon</li>
                 <li>Your whole year of activity</li>
+                <li>More than one profile</li>
+                <li>60 MB for files and pictures</li>
+                <li>All 22 avatars and 14 frames at once</li>
+                <li>Your own profile picture</li>
               </ul>
               <p class="small-print">
-                Plus will be sold on Google Play for Android first, and for Windows later. The price
-                is in US dollars; Google Play shows the price in your country, which can differ.
+                Plus is for Android, where Google Play will sell it. The price is in US dollars; Google
+                Play shows the price in your country, which can differ. Buying it does not unlock the
+                Windows app yet, which has the free version with online sync. Plus benefits are coming to
+                Windows soon.
               </p>
             </article>
           </div>
@@ -582,13 +929,33 @@
               </tr>
               <tr>
                 <th scope="row">Projects</th>
-                <td>5</td>
+                <td>2 to 5<small>as you level up</small></td>
                 <td>No limit</td>
               </tr>
               <tr>
                 <th scope="row">Diaries</th>
+                <td>1 to 4<small>as you level up</small></td>
+                <td>No limit</td>
+              </tr>
+              <tr>
+                <th scope="row">Profiles</th>
                 <td>1</td>
                 <td>No limit</td>
+              </tr>
+              <tr>
+                <th scope="row">Avatars</th>
+                <td>3 to 15<small>as you level up</small></td>
+                <td>All 22 at once</td>
+              </tr>
+              <tr>
+                <th scope="row">Avatar frames</th>
+                <td>0 to 9<small>as you level up</small></td>
+                <td>All 14 at once</td>
+              </tr>
+              <tr>
+                <th scope="row">Your own profile picture</th>
+                <td><i class="no"></i><span class="sr">Not included</span></td>
+                <td><i class="yes"></i><span class="sr">Included</span></td>
               </tr>
               <tr>
                 <th scope="row">Files and pictures</th>
@@ -606,7 +973,7 @@
                 <td>Neon and Minimal</td>
               </tr>
               <tr>
-                <th scope="row">Automatic online sync<small>Google Drive, Supabase or Firebase</small></th>
+                <th scope="row">Automatic online sync<small>Google Drive, Supabase or Firebase. Free on Windows for now.</small></th>
                 <td><i class="no"></i><span class="sr">Not included</span></td>
                 <td><i class="yes"></i><span class="sr">Included</span></td>
               </tr>
@@ -624,6 +991,8 @@
         <div class="wrap">
           <h2 data-letters>Start your line</h2>
           <p class="run" id="run">Pick your device. The download starts right away.</p>
+          <!-- When the Google Play version is out, both links marked data-os="android" (here and at
+               the top) change to it, along with the Android steps below and the README. -->
           <div class="gates" id="gates">
             <a
               class="gate cyan"
@@ -637,6 +1006,7 @@
               <span class="gate-need">Windows 10 or 11, 64-bit</span>
               <span class="gate-go">Download for Windows</span>
               <span class="gate-size" data-size="Questline-Setup.exe"></span>
+              <span class="gate-note">Plus benefits are coming to Windows soon.</span>
             </a>
             <a
               class="gate pink"
@@ -698,9 +1068,13 @@
             <details>
               <summary>Is it free?</summary>
               <p>
-                Yes. The app is free, has no ads, and the beta includes everything. Later, an
-                optional one-time purchase, Questline Plus, will cover extras such as online sync and
-                more than 5 projects. <a href="#pricing">See the price and what you get</a>.
+                Yes. The app is free and has no ads. It starts with 2 projects and a diary, and gains
+                more <a href="#levels">as you level up</a>. Later, an optional one-time purchase,
+                Questline Plus, will cover extras such as online sync and projects without a limit. It
+                comes to Android first, and Plus benefits are coming to Windows soon. Until it is on
+                sale, the Android beta includes all of it. The Windows beta has the free version and
+                online sync.
+                <a href="#pricing">See the price and what you get</a>.
               </p>
             </details>
             <details>
@@ -716,6 +1090,15 @@
                 The beta comes straight from GitHub, not from a store, and the Windows installer has
                 no paid certificate yet. Download Questline only from this website or its GitHub
                 page.
+              </p>
+            </details>
+            <details>
+              <summary>What changes on Windows in beta 16?</summary>
+              <p>
+                Windows now has the limits and level rewards of the free version. Nothing is deleted:
+                projects and diaries over the limit stay and you can edit them, but you can add more only
+                within the limit. Wi-Fi and online sync keep working. AI assistant access is paused.
+                Plus benefits are coming to Windows soon.
               </p>
             </details>
             <details>
