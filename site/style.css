@@ -1814,6 +1814,7 @@ td:last-child .yes {
   --c: var(--cyan);
   position: relative;
   display: grid;
+  align-content: start;
   justify-items: start;
   gap: 4px;
   padding: clamp(24px, 3vw, 44px);
@@ -1849,6 +1850,20 @@ td:last-child .yes {
   font:
     900 clamp(30px, 3.8vw, 54px) / 1.05 Orbitron,
     sans-serif;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.gate-tag {
+  padding: 6px 12px;
+  background: var(--gold);
+  color: var(--surface);
+  font:
+    700 16px/1.2 Oxanium,
+    system-ui,
+    sans-serif;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
 }
 .gate-need {
   min-height: 3.1em;
@@ -1868,6 +1883,9 @@ td:last-child .yes {
 }
 .gate:hover .gate-go {
   background: #fff;
+}
+.gate-note {
+  margin-top: 8px;
 }
 .gate-size {
   min-height: 1.6em;
@@ -2185,6 +2203,10 @@ details p {
   }
   .gates {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .gate-name {
+    flex-direction: column;
+    align-items: flex-start;
   }
   .gate-need {
     min-height: 0;
