@@ -1734,6 +1734,11 @@ h1 {
   font-size: 17px;
   line-height: 1.5;
 }
+.disclaimer .know {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: none;
+  background: #171024;
+}
 .stores {
   display: flex;
   flex-wrap: wrap;
@@ -2015,7 +2020,8 @@ details p {
     width: min(440px, 100%);
     margin-inline: auto;
   }
-  .know {
+  .know,
+  .disclaimer .know {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero {

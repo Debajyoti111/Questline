@@ -37,6 +37,7 @@ Windows 10 or 11 (64-bit), or a phone or tablet with Android 10 or newer.
 - **Sync over Wi-Fi.** Scan a QR code and two devices on the same network sync directly.
 - **Sync online if you want to,** through your own Google Drive, Supabase or Firebase. Your content is encrypted before it leaves your device.
 - **Let an AI assistant help, if you choose.** On Windows you can connect one, such as Claude, to work with your tasks and notes. It is off until you turn it on.
+- **Where it goes is up to you, and so is keeping it safe.** We never have your data, so we cannot get it back for you. Make backups. The [terms](https://questline.azublazestudios.com/terms.html#data) say what this means.
 
 ## Install
 
