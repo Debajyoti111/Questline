@@ -893,24 +893,24 @@ export function devices({ $, motion, pointer, clamp, fx }) {
   };
 }
 
-// ---------------------------------------------------------------- levels that give more room
+// ---------------------------------------------------------------- the climb and the looks on it
 export function levels({ $, fx, INK, motion, clamp, world, now, view }) {
   const stage = $('climb');
   const slide = $('climb-in');
   const climber = $('climber');
-  const camps = [...$('camps').children].map((el) => ({
+  const top = Number(slide.max);
+  const camps = [...$('camps').children].map((el) => ({ el, level: Number(el.dataset.level) }));
+  const looks = [...$('look-sets').querySelectorAll('button')].map((el) => ({
     el,
-    day: Number(el.dataset.day),
+    kind: el.dataset.look,
     level: Number(el.dataset.level),
+    name: el.querySelector('b').textContent,
+    src: el.querySelector('img').getAttribute('src'),
+    moves: 'moves' in el.dataset,
   }));
-  const last = camps.at(-1);
-  const slots = ['projects', 'diaries'].map((name) => ({
-    count: $(`climb-${name}`),
-    tiles: [...$(`slots-${name}`).children].map((el) => ({
-      el,
-      level: Number(el.dataset.level ?? 1),
-    })),
-  }));
+  const pictures = [...document.querySelectorAll('.levels img')];
+  const worn = { avatar: null, frame: null };
+
   // The road as [across, down], both 0..1, so a level finds its place on it.
   const line = $('climb-line-lit');
   const long = line.getTotalLength();
@@ -926,52 +926,69 @@ export function levels({ $, fx, INK, motion, clamp, world, now, view }) {
     const [a, b] = [road[i - 1], road[i]];
     return mix(a[1], b[1], clamp((x - a[0]) / (b[0] - a[0] || 1)));
   };
-  // The camps stand at 30, 60 and 88 percent; style.css places them there too.
-  const across = [0.03, 0.3, 0.6, 0.88];
+  // From 3 to 88 percent of the road; style.css puts the camps by the same rule.
+  const across = (l) => mix(0.03, 0.88, (l - 1) / (top - 1));
 
-  let day = Number(slide.value);
-  let shown = -1;
+  let at = Number(slide.value);
+  let shown = 0;
   let play = null;
   let touched = false;
 
-  /** Where a day is: the level, and how far along the road. */
-  function at(d) {
-    const i = Math.min(
-      camps.findIndex((c) => d <= c.day),
-      camps.length - 1,
+  // Each picture carries a still version of itself under this name.
+  const still = (src) => (motion.on ? src : `${src}#still`);
+
+  function wear(kind, look, spin) {
+    if (worn[kind] === look) return;
+    worn[kind] = look;
+    for (const l of looks) if (l.kind === kind) l.el.setAttribute('aria-pressed', String(l === look));
+    for (const img of document.querySelectorAll(`[data-worn='${kind}']`)) {
+      img.hidden = !look;
+      if (!look) continue;
+      img.setAttribute('src', still(look.src));
+      if (!motion.on || !spin) continue;
+      img.animate(
+        kind === 'avatar'
+          ? [{ transform: 'rotateY(-180deg) scale(0.7)' }, { transform: 'none' }]
+          : [
+              { transform: 'scale(1.7) rotate(120deg)', opacity: 0 },
+              { transform: 'none', opacity: 1 },
+            ],
+        { duration: 520, easing: 'cubic-bezier(0.2, 1.5, 0.4, 1)' },
+      );
+    }
+    const both = [worn.avatar, worn.frame].filter(Boolean);
+    $('look-names').textContent = both.map((l) => l.name).join(' and ');
+    $('look-now').classList.toggle(
+      'moves',
+      both.some((l) => l.moves),
     );
-    const from = i ? camps[i - 1] : { day: 0, level: 1 };
-    const k = clamp((d - from.day) / (camps[i].day - from.day));
-    return {
-      level: Math.floor(mix(from.level, camps[i].level, k) + 1e-6),
-      x: mix(across[i], across[i + 1], k),
-    };
   }
 
   function paint(cheer) {
-    const { level, x } = at(day);
+    const x = across(at);
     stage.style.setProperty('--x', `${String(x * 100)}%`);
     climber.style.top = `${String(heightAt(x) * 100)}%`;
-    $('climb-day').textContent = `Day ${String(Math.round(day))}`;
-    slide.setAttribute('aria-valuetext', `Day ${slide.value}, level ${String(level)}`);
+    const level = Math.floor(at + 1e-6);
     if (level === shown) return;
     const before = shown;
     shown = level;
     $('climb-level').textContent = String(level);
-    for (const { count, tiles } of slots) {
-      for (const t of tiles) t.el.classList.toggle('has', level >= t.level);
-      count.textContent = String(tiles.filter((t) => level >= t.level).length);
+    for (const l of looks) l.el.classList.toggle('has', level >= l.level);
+    for (const kind of ['avatar', 'frame']) {
+      const got = looks.filter((l) => l.kind === kind && level >= l.level);
+      $(`climb-${kind}s`).textContent = String(got.length);
+      wear(kind, got.at(-1) ?? null, cheer);
     }
     for (const c of camps) {
       const got = level >= c.level;
       c.el.classList.toggle('got', got);
       if (!cheer || !got || before >= c.level) continue;
       const p = middle(c.el.querySelector('b'));
-      const top = c === last;
-      fx.burst(p.x, p.y, { n: top ? 90 : 46, power: top ? 1000 : 700 });
+      const last = c.level === top;
+      fx.burst(p.x, p.y, { n: last ? 90 : 46, power: last ? 1000 : 700 });
       fx.label(p.x, p.y - 26, `Level ${String(c.level)}`, INK.gold);
-      world()?.shock(...toWorld(p.x, p.y), now(), top ? 1.7 : 1.1);
-      if (!top) continue;
+      world()?.shock(...toWorld(p.x, p.y), now(), last ? 1.7 : 1.1);
+      if (!last) continue;
       fx.party();
       view.warp = 0.8;
     }
@@ -981,27 +998,41 @@ export function levels({ $, fx, INK, motion, clamp, world, now, view }) {
     touched = true;
     play = null;
     if (motion.on) return;
-    day = Number(slide.value);
+    at = Number(slide.value);
     paint(false);
   });
+  for (const l of looks)
+    l.el.addEventListener('click', () => {
+      touched = true;
+      play = null;
+      // A look from further up takes the climber there.
+      if (l.level > Number(slide.value)) slide.value = String(l.level);
+      at = Number(slide.value);
+      paint(motion.on);
+      wear(l.kind, l, true);
+      const box = $('look-now');
+      if (!motion.on || !visible(box)) return;
+      const c = middle(box);
+      fx.burst(c.x, c.y, { n: l.moves ? 60 : 34, power: 760, color: l.moves ? INK.gold : INK.cyan });
+    });
   paint(false);
 
   return {
     motion(on) {
-      if (on && !touched) slide.value = '0';
-      if (!on && !touched) slide.value = String(last.day);
+      for (const p of pictures) p.setAttribute('src', still(p.getAttribute('src').replace('#still', '')));
+      if (!touched) slide.value = on ? '1' : String(top);
       play = null;
-      day = Number(slide.value);
+      at = Number(slide.value);
       paint(false);
     },
     frame(dt) {
       if (!visible(stage)) return;
-      // It climbs once by itself, until someone takes the slider.
-      if (!touched && !play && day === 0 && middle(stage).y < innerHeight * 0.8) play = { t: 0 };
+      // It climbs once by itself, until someone takes over.
+      if (!touched && !play && at === 1 && middle(stage).y < innerHeight * 0.8) play = { t: 0 };
       if (play) {
-        play.t += dt / 6;
-        slide.value = String(Math.round(clamp(play.t) * last.day));
-        day = clamp(play.t) * last.day;
+        play.t += dt / 8;
+        at = mix(1, top, clamp(play.t));
+        slide.value = String(Math.round(at));
         paint(true);
         if (play.t >= 1) {
           play = null;
@@ -1010,81 +1041,9 @@ export function levels({ $, fx, INK, motion, clamp, world, now, view }) {
         return;
       }
       const to = Number(slide.value);
-      if (day === to) return;
-      day = Math.abs(to - day) < 0.05 ? to : mix(day, to, 1 - Math.exp(-dt * 9));
+      if (at === to) return;
+      at = Math.abs(to - at) < 0.05 ? to : mix(at, to, 1 - Math.exp(-dt * 9));
       paint(true);
-    },
-  };
-}
-
-// ---------------------------------------------------------------- avatars and frames
-export function looks({ $, fx, INK, motion }) {
-  const stage = $('look-now');
-  const buttons = [...$('look-sets').querySelectorAll('button')];
-  const of = (kind) => buttons.filter((b) => b.dataset.look === kind);
-  const kinds = { avatar: of('avatar'), frame: of('frame') };
-  const worn = (kind) => kinds[kind].find((b) => b.getAttribute('aria-pressed') === 'true');
-  const pictures = [...document.querySelectorAll('.looks img')];
-  const text = (b, tag) => b.querySelector(tag).textContent;
-  const need = (b) => text(b, 'span');
-  let touched = false;
-  let wait = 2.4;
-
-  function wear(button, spin) {
-    const kind = button.dataset.look;
-    for (const b of kinds[kind]) b.setAttribute('aria-pressed', String(b === button));
-    const shown = $(`look-${kind}`);
-    shown.src = button.querySelector('img').src;
-    const both = [worn('avatar'), worn('frame')];
-    $('look-names').textContent = both.map((b) => text(b, 'b')).join(' and ');
-    const levels = both.map((b) => (need(b) === 'Start' ? 1 : Number(need(b).slice(6))));
-    const plus = both.some((b) => need(b) === 'Plus');
-    const level = Math.max(...levels);
-    $('look-need').textContent = plus
-      ? 'Plus on Google Play'
-      : level === 1
-        ? 'Free from the start'
-        : `Free at level ${String(level)}`;
-    stage.classList.toggle('is-plus', plus);
-    if (!motion.on || !spin) return;
-    shown.animate(
-      kind === 'avatar'
-        ? [{ transform: 'rotateY(-180deg) scale(0.7)' }, { transform: 'none' }]
-        : [{ transform: 'scale(1.7) rotate(120deg)', opacity: 0 }, { transform: 'none', opacity: 1 }],
-      { duration: 520, easing: 'cubic-bezier(0.2, 1.5, 0.4, 1)' },
-    );
-  }
-
-  for (const b of buttons)
-    b.addEventListener('click', () => {
-      touched = true;
-      wear(b, true);
-      if (!motion.on || !visible(stage)) return;
-      const c = middle(stage);
-      fx.burst(c.x, c.y, {
-        n: need(b) === 'Plus' ? 60 : 34,
-        power: 760,
-        color: need(b) === 'Plus' ? INK.gold : INK.cyan,
-      });
-    });
-
-  return {
-    motion(on) {
-      // Each picture carries a still version of itself under this name.
-      for (const p of pictures) {
-        const src = p.getAttribute('src').replace('#still', '');
-        p.setAttribute('src', on ? src : `${src}#still`);
-      }
-    },
-    frame(dt) {
-      if (touched || !visible(stage)) return;
-      wait -= dt;
-      if (wait > 0) return;
-      wait = 1.5;
-      // It tries things on by itself, one at a time, until someone picks.
-      const kind = Math.random() < 0.6 ? 'avatar' : 'frame';
-      const others = kinds[kind].filter((b) => b !== worn(kind));
-      wear(others[Math.floor(Math.random() * others.length)], true);
     },
   };
 }

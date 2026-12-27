@@ -171,7 +171,7 @@
               Get it for Android</a
             >
           </div>
-          <p class="fine">Free, with everything included. No ads, no sign-up.</p>
+          <p class="free-line"><b>Completely free.</b> Every feature, no ads, no sign-up.</p>
         </div>
 
         <div class="hero-phone">
@@ -461,10 +461,10 @@
       <section class="levels" id="levels" data-stop data-dim="0.4" data-sun="-0.25">
         <div class="wrap">
           <div class="split">
-            <h2 data-letters>Earn more room</h2>
+            <h2 data-letters>Climb to level 70</h2>
             <p>
-              In the free version for Google Play, levels are worth something. You start with 2 projects
-              and a diary, and get one more of each at levels 10, 20 and 30.
+              Every feature is open from day one. Levels are for showing off: you start with 3
+              avatars, and earn the other 19 and 14 frames just by using the app.
             </p>
           </div>
           <div class="climb" id="climb">
@@ -485,313 +485,262 @@
               <path class="climb-hill" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40V400H0Z" />
               <path class="climb-line" id="climb-line-lit" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40" />
             </svg>
-            <i class="climber" id="climber"></i>
+            <div class="climber" id="climber" aria-hidden="true">
+              <img data-worn="avatar" src="looks/avatar-ember.svg" width="100" height="100" alt="" />
+              <img data-worn="frame" src="looks/frame-flames.svg" width="136" height="136" alt="" />
+            </div>
             <ol class="camps" id="camps">
-              <li class="got" data-day="7" data-level="10">
-                <b>10</b><span>+1 project</span><span>+1 diary</span><small>7 days</small>
+              <li class="got" data-level="20">
+                <b>20</b><span>12 looks</span>
               </li>
-              <li class="got" data-day="23" data-level="20">
-                <b>20</b><span>+1 project</span><span>+1 diary</span><small>23 days</small>
+              <li class="got" data-level="45">
+                <b>45</b><span>24 looks</span>
               </li>
-              <li class="got" data-day="45" data-level="30">
-                <b>30</b><span>+1 project</span><span>+1 diary</span><small>45 days</small>
+              <li class="got" data-level="70">
+                <b>70</b><span>All 36 looks</span>
               </li>
             </ol>
           </div>
-          <div class="climb-panel">
-            <p class="climb-level">Level <b id="climb-level">30</b></p>
-            <div class="slots">
-              <h3>Projects <b id="climb-projects">5</b></h3>
-              <ul id="slots-projects">
-                  <li class="has"></li>
-                  <li class="has"></li>
-                  <li data-level="10" class="has"><span>Lv 10</span></li>
-                  <li data-level="20" class="has"><span>Lv 20</span></li>
-                  <li data-level="30" class="has"><span>Lv 30</span></li>
-              </ul>
+          <div class="climb-panel" id="looks">
+            <div class="look-now" id="look-now" aria-hidden="true">
+              <img data-worn="avatar" src="looks/avatar-ember.svg" width="100" height="100" alt="" />
+              <img data-worn="frame" src="looks/frame-flames.svg" width="136" height="136" alt="" />
             </div>
-            <div class="slots pink">
-              <h3>Diaries <b id="climb-diaries">4</b></h3>
-              <ul id="slots-diaries">
-                  <li class="has"></li>
-                  <li data-level="10" class="has"><span>Lv 10</span></li>
-                  <li data-level="20" class="has"><span>Lv 20</span></li>
-                  <li data-level="30" class="has"><span>Lv 30</span></li>
-              </ul>
-            </div>
-            <label class="climb-ctl" id="climb-ctl"
-              ><span id="climb-day">Day 45</span
-              ><input
-                type="range"
-                id="climb-in"
-                min="0"
-                max="45"
-                value="45"
-                aria-label="Days of reaching the daily XP limit"
-            /></label>
-          </div>
-          <p class="climb-note">
-            That is the pace if you reach the daily limit of 100 XP every day. Take it slower and the
-            rewards are the same. In the apps you download from this website, everything is open from the
-            start.
-          </p>
-        </div>
-      </section>
-
-      <section class="looks" id="looks" data-stop data-dim="0.4" data-sun="0.35">
-        <div class="wrap">
-          <div class="split">
-            <h2 data-letters>Find your look</h2>
-            <p>
-              The apps from this website come with all of them. In the free version for Google Play, you
-              start with 3 avatars and earn 12 more, and 9 frames, on the way to level 50. Pick any to
-              try it on.
-            </p>
-          </div>
-          <div class="look-grid">
-            <div class="look-stage">
-              <div class="look-now" id="look-now" aria-hidden="true">
-                <img id="look-avatar" src="looks/avatar-ember.svg" width="100" height="100" alt="" />
-                <img id="look-frame" src="looks/frame-orbit.svg" width="136" height="136" alt="" />
-              </div>
-              <p class="look-name"><b id="look-names">Ember and Orbit</b><span id="look-need">Free at level 50</span></p>
+            <div class="climb-say">
+              <p class="climb-level">Level <b id="climb-level">70</b></p>
+              <p class="look-name" id="look-names">Ember and Flames</p>
+              <label class="climb-ctl" id="climb-ctl"
+                ><span class="sr">Level</span
+                ><input type="range" id="climb-in" min="1" max="70" value="70"
+              /></label>
+              <p class="climb-note">
+                Drag to climb, or pick a look to jump to it. The gold ones are animated, and wait
+                near the top.
+              </p>
             </div>
             <div class="look-sets" id="look-sets">
-              <div class="look-set">
-                <h3>Free, earned by levelling up</h3>
-                <p>Ember and Orbit at level 50 are animated.</p>
-                <ul class="look-list avatars">
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-kira.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Kira</b><span>Start</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-yuki.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Yuki</b><span>Start</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-ren.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Ren</b><span>Start</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-pip.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Pip</b><span>Level 2</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-sora.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Sora</b><span>Level 5</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-bolt.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Bolt</b><span>Level 8</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-mika.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Mika</b><span>Level 13</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-kit.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Kit</b><span>Level 17</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-jin.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Jin</b><span>Level 22</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-cosmo.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Cosmo</b><span>Level 26</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-boo.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Boo</b><span>Level 31</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-onyx.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Onyx</b><span>Level 35</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-drake.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Drake</b><span>Level 41</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-valor.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Valor</b><span>Level 46</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="true">
-                      <img src="looks/avatar-ember.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Ember</b><span>Level 50</span>
-                    </button>
-                  </li>
-                </ul>
-                <ul class="look-list frames">
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="false">
-                      <img src="looks/frame-circuit.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Circuit</b><span>Level 3</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="false">
-                      <img src="looks/frame-laurel.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Laurel</b><span>Level 7</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="false">
-                      <img src="looks/frame-thorns.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Thorns</b><span>Level 11</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="false">
-                      <img src="looks/frame-stardust.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Stardust</b><span>Level 19</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="false">
-                      <img src="looks/frame-runes.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Runes</b><span>Level 24</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="false">
-                      <img src="looks/frame-crystal.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Crystal</b><span>Level 33</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="false">
-                      <img src="looks/frame-crown.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Crown</b><span>Level 38</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="false">
-                      <img src="looks/frame-wings.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Wings</b><span>Level 45</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="true">
-                      <img src="looks/frame-orbit.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Orbit</b><span>Level 50</span>
-                    </button>
-                  </li>
-                </ul>
-              </div>
-              <div class="look-set plus-set">
-                <h3>Plus only on Google Play, all animated</h3>
-                <p>
-                  Plus opens all 22 avatars and 14 frames at once, at any level. It also lets you use
-                  your own picture.
-                </p>
-                <ul class="look-list avatars">
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-ronin.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Ronin</b><span>Plus</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-seraph.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Seraph</b><span>Plus</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-nova.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Nova</b><span>Plus</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-tide.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Tide</b><span>Plus</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-glitch.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Glitch</b><span>Plus</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-luna.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Luna</b><span>Plus</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="avatar" aria-pressed="false">
-                      <img src="looks/avatar-kage.svg" width="100" height="100" loading="lazy" alt="" />
-                      <b>Kage</b><span>Plus</span>
-                    </button>
-                  </li>
-                </ul>
-                <ul class="look-list frames">
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="false">
-                      <img src="looks/frame-aurora.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Aurora</b><span>Plus</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="false">
-                      <img src="looks/frame-flames.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Flames</b><span>Plus</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="false">
-                      <img src="looks/frame-voltage.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Voltage</b><span>Plus</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="false">
-                      <img src="looks/frame-blossom.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Blossom</b><span>Plus</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" data-look="frame" aria-pressed="false">
-                      <img src="looks/frame-pulse.svg" width="136" height="136" loading="lazy" alt="" />
-                      <b>Pulse</b><span>Plus</span>
-                    </button>
-                  </li>
-                </ul>
-              </div>
+              <h3>Avatars <b id="climb-avatars">22</b> of 22</h3>
+              <ul class="look-list avatars">
+                <li>
+                  <button type="button" data-look="avatar" data-level="1" aria-pressed="false">
+                    <img src="looks/avatar-kira.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Kira</b><span>Start</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="1" aria-pressed="false">
+                    <img src="looks/avatar-yuki.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Yuki</b><span>Start</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="1" aria-pressed="false">
+                    <img src="looks/avatar-ren.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Ren</b><span>Start</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="2" aria-pressed="false">
+                    <img src="looks/avatar-pip.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Pip</b><span>Level 2</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="6" aria-pressed="false">
+                    <img src="looks/avatar-sora.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Sora</b><span>Level 6</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="10" aria-pressed="false">
+                    <img src="looks/avatar-bolt.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Bolt</b><span>Level 10</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="15" aria-pressed="false">
+                    <img src="looks/avatar-mika.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Mika</b><span>Level 15</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="17" aria-pressed="false">
+                    <img src="looks/avatar-kit.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Kit</b><span>Level 17</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="21" aria-pressed="false">
+                    <img src="looks/avatar-jin.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Jin</b><span>Level 21</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="25" aria-pressed="false">
+                    <img src="looks/avatar-cosmo.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Cosmo</b><span>Level 25</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="28" aria-pressed="false">
+                    <img src="looks/avatar-boo.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Boo</b><span>Level 28</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="32" aria-pressed="false">
+                    <img src="looks/avatar-onyx.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Onyx</b><span>Level 32</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="36" aria-pressed="false">
+                    <img src="looks/avatar-drake.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Drake</b><span>Level 36</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="40" aria-pressed="false">
+                    <img src="looks/avatar-valor.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Valor</b><span>Level 40</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="42" data-moves aria-pressed="false">
+                    <img src="looks/avatar-nova.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Nova</b><span>Level 42</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="47" data-moves aria-pressed="false">
+                    <img src="looks/avatar-luna.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Luna</b><span>Level 47</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="51" data-moves aria-pressed="false">
+                    <img src="looks/avatar-tide.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Tide</b><span>Level 51</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="55" data-moves aria-pressed="false">
+                    <img src="looks/avatar-glitch.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Glitch</b><span>Level 55</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="57" data-moves aria-pressed="false">
+                    <img src="looks/avatar-seraph.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Seraph</b><span>Level 57</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="62" data-moves aria-pressed="false">
+                    <img src="looks/avatar-ronin.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Ronin</b><span>Level 62</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="66" data-moves aria-pressed="false">
+                    <img src="looks/avatar-kage.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Kage</b><span>Level 66</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="avatar" data-level="70" data-moves aria-pressed="false">
+                    <img src="looks/avatar-ember.svg" width="100" height="100" loading="lazy" alt="" />
+                    <b>Ember</b><span>Level 70</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+              </ul>
+              <h3>Frames <b id="climb-frames">14</b> of 14</h3>
+              <ul class="look-list frames">
+                <li>
+                  <button type="button" data-look="frame" data-level="4" aria-pressed="false">
+                    <img src="looks/frame-circuit.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Circuit</b><span>Level 4</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="frame" data-level="8" aria-pressed="false">
+                    <img src="looks/frame-laurel.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Laurel</b><span>Level 8</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="frame" data-level="13" aria-pressed="false">
+                    <img src="looks/frame-thorns.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Thorns</b><span>Level 13</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="frame" data-level="19" aria-pressed="false">
+                    <img src="looks/frame-stardust.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Stardust</b><span>Level 19</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="frame" data-level="23" aria-pressed="false">
+                    <img src="looks/frame-runes.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Runes</b><span>Level 23</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="frame" data-level="30" aria-pressed="false">
+                    <img src="looks/frame-crystal.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Crystal</b><span>Level 30</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="frame" data-level="34" aria-pressed="false">
+                    <img src="looks/frame-crown.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Crown</b><span>Level 34</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="frame" data-level="38" aria-pressed="false">
+                    <img src="looks/frame-wings.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Wings</b><span>Level 38</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="frame" data-level="44" data-moves aria-pressed="false">
+                    <img src="looks/frame-orbit.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Orbit</b><span>Level 44</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="frame" data-level="49" data-moves aria-pressed="false">
+                    <img src="looks/frame-pulse.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Pulse</b><span>Level 49</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="frame" data-level="53" data-moves aria-pressed="false">
+                    <img src="looks/frame-blossom.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Blossom</b><span>Level 53</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="frame" data-level="59" data-moves aria-pressed="false">
+                    <img src="looks/frame-voltage.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Voltage</b><span>Level 59</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="frame" data-level="64" data-moves aria-pressed="false">
+                    <img src="looks/frame-aurora.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Aurora</b><span>Level 64</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-look="frame" data-level="68" data-moves aria-pressed="false">
+                    <img src="looks/frame-flames.svg" width="136" height="136" loading="lazy" alt="" />
+                    <b>Flames</b><span>Level 68</span><span class="sr">, animated</span>
+                  </button>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -802,8 +751,8 @@
           <div class="split">
             <h2 data-letters>All of it, free</h2>
             <p>
-              There is no paid version and nothing to unlock with money. Every feature is in the app
-              you download, on Windows and Android.
+              What you just scrolled through is the whole app, and it costs nothing. There is no paid
+              version, no trial and no locked feature, on Windows or Android.
             </p>
           </div>
           <article class="tier" id="everything">
@@ -836,6 +785,7 @@
                 </p>
                 <p class="price-note">Everything included, and it stays free</p>
                 <a class="btn" href="#download">Download it free</a>
+                <a class="tip-link" href="#tip">Like it? Leave a tip</a>
               </div>
               <ul class="perks">
                 <li>Tasks, habits, projects and diaries without a limit</li>
@@ -1014,12 +964,12 @@
             <div>
               <h2>Buy me a coffee</h2>
               <p>
-                Questline comes from AzuBlazeStudios, a one-person studio for apps and games. If you like
-                the work, you can leave a tip of any amount, in Indian rupees. Cards from outside India
-                may not work.
+                Questline is free, but my AI eats tokens. If you enjoy the app, please consider feeding
+                it. Any amount works, in Indian rupees. Cards from outside India may not work.
               </p>
               <p>
-                It is a thank-you. It does not unlock anything in an app.
+                A tip is a thank-you to AzuBlazeStudios, a one-person studio for apps and games. It does
+                not unlock anything in an app.
               </p>
               <p class="tip-small">
                 Tips go through BuyATreat, and Razorpay takes the payment. The tip box loads from them
@@ -1056,6 +1006,7 @@
           <p>
             <a href="https://github.com/Debajyoti111/Questline/issues">Report a bug</a>
             <a href="#pricing">What you get</a>
+            <a href="#levels">Levels and avatars</a>
             <a href="#tip">Buy me a coffee</a>
             <a href="privacy.html">Privacy policy</a>
             <a href="terms.html">Terms of service</a>
