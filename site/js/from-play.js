@@ -1,7 +1,7 @@
 // Google Play does not let an app lead to payments outside its store, and the home page has a tip
-// box. The Play version opens these pages with ?from=play, and then they do not link there.
+// box, as has our README on GitHub. The Play version opens these pages with ?from=play, and then they do not link there.
 if (new URLSearchParams(location.search).get('from') === 'play') {
-  const away = /(^|\.)(buyatreat|razorpay)\.com$/;
+  const away = /^github\.com$|(^|\.)(buyatreat|razorpay)\.com$/;
   const here = new URL('./', location.href).pathname;
   for (const a of document.querySelectorAll('a[href]')) {
     const to = new URL(a.href);
