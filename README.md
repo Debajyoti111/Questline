@@ -60,9 +60,9 @@ Questline is not in the Google Play Store or the Microsoft Store yet. Download i
 
 ## What it costs
 
-Nothing. Every feature is free on Windows and Android, and it stays free. There is no paid version and there are no ads.
+Nothing. Every feature is free on Windows and Android, with no ads. If you already have Questline, you keep it free. The [terms](https://questline.azublazestudios.com/terms.html#free) say how that works.
 
-Your device may warn you when you install the app, because it does not come from a store. The [install steps](#install) say what to do. Versions for Google Play and the Microsoft Store are planned, and they will be free too.
+Your device may warn you when you install the app, because it does not come from a store. The [install steps](#install) say what to do. Versions for Google Play and the Microsoft Store are planned.
 
 If you like Questline, you can [leave a tip](https://questline.azublazestudios.com/#tip). It is a thank-you and does not unlock anything.
 
