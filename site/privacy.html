@@ -36,7 +36,8 @@
       <p>
         <strong>In short:</strong> what you write in Questline is stored on your device. We run no
         server that receives it, so we cannot read it. It leaves your device only through features
-        you choose to use, such as sync, backups or an AI assistant. We show no ads and sell no
+        you choose to use, such as sync, backups or an AI assistant. The version from Google Play also gives
+        Google the date you first used the app. We show no ads and sell no
         data. On Android, Google components inside the app send Google some technical data, which is
         described below.
       </p>
@@ -55,7 +56,11 @@
           The date you first used Questline, so that the app can recognise people who already have
           it, as <a href="terms.html#free">the terms</a> describe. No screen in the app shows this
           date. It is part of your backups and your sync, like the rest of your profile, and we
-          never receive it.
+          never receive it. The version from Google Play also gives this date to Google Play
+          services by itself. They keep it on your device, so that it can come back if you reinstall
+          the app or move to a new phone while your Google backup is on. If your device also has a
+          screen lock, that backup holds an end-to-end encrypted copy of the date, which neither
+          Google nor we can read.
         </li>
         <li>
           If you set a password or make a recovery key, only a protected form (an Argon2id hash) is
@@ -195,6 +200,8 @@
         </li>
         <li>
           <strong>Google Play services (Android)</strong> handles the Google sign-in for Drive sync.
+          In the version from Google Play it also keeps the date you first used Questline, as
+          described <a href="#device">above</a>.
         </li>
         <li>
           <strong>Microsoft Edge WebView2 (Windows) and Android System WebView</strong> draw the
@@ -246,11 +253,13 @@
         that device. It does not remove online copies, backups you saved elsewhere, or data on your
         other devices. The titles of reminders already handed to the system can stay until you open
         another profile or uninstall the app. The date you first used Questline also stays on the
-        device until you uninstall the app or clear its data.
+        device until you uninstall the app or clear its data. In the version from Google Play,
+        Google may keep it after that, as part of your Google backup.
       </p>
       <h3>Everything on a device</h3>
       <p>
-        On Android, uninstall Questline. On Windows, tick the option to delete the application data
+        On Android, uninstall Questline. In the version from Google Play, the date you first used
+        Questline can remain in your Google backup. On Windows, tick the option to delete the application data
         when you uninstall. If you did not, delete the folder <code>com.azulul.azu</code> in both
         <code>%APPDATA%</code> and <code>%LOCALAPPDATA%</code>.
       </p>
