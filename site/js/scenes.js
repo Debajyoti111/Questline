@@ -1,6 +1,8 @@
 // The playable parts, one function per section. Each returns { frame?, motion? }: `frame` runs
 // while animations are on, `motion` when the visitor switches them.
 
+import { REGULAR_DAY, TOP, rankOf, startOf } from './curve.js';
+
 const mix = (a, b, t) => a + (b - a) * t;
 const middle = (el) => {
   const b = el.getBoundingClientRect();
@@ -898,7 +900,7 @@ export function levels({ $, fx, INK, motion, clamp, world, now, view }) {
   const stage = $('climb');
   const slide = $('climb-in');
   const climber = $('climber');
-  const top = Number(slide.max);
+  const top = TOP;
   const camps = [...$('camps').children].map((el) => ({ el, level: Number(el.dataset.level) }));
   const looks = [...$('look-sets').querySelectorAll('button')].map((el) => ({
     el,
@@ -973,6 +975,12 @@ export function levels({ $, fx, INK, motion, clamp, world, now, view }) {
     const before = shown;
     shown = level;
     $('climb-level').textContent = String(level);
+    $('climb-rank').textContent = rankOf(level);
+    $('climb-day').textContent =
+      level === 1
+        ? 'Where everybody starts'
+        : `Around day ${String(Math.ceil(startOf(level) / REGULAR_DAY))} for a regular user`;
+    slide.setAttribute('aria-valuetext', `Level ${String(level)}, ${rankOf(level)}`);
     for (const l of looks) l.el.classList.toggle('has', level >= l.level);
     for (const kind of ['avatar', 'frame']) {
       const got = looks.filter((l) => l.kind === kind && level >= l.level);

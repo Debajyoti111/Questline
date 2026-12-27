@@ -1189,8 +1189,8 @@ h1 {
   top: calc(74.7% - 40px);
 }
 .camps li:nth-child(2) {
-  left: 57.2%;
-  top: calc(47.9% - 40px);
+  left: 63.4%;
+  top: calc(41.6% - 40px);
 }
 .camps li:nth-child(3) {
   left: 88%;
@@ -1213,6 +1213,11 @@ h1 {
 .camps .got b {
   background: var(--pink);
   color: var(--surface);
+}
+.camps small {
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 400;
 }
 .climb-panel {
   display: grid;
@@ -1241,6 +1246,15 @@ h1 {
     sans-serif;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
+}
+.climb-level span {
+  color: var(--pink);
+  font:
+    900 clamp(20px, 2vw, 28px) / 1.1 Orbitron,
+    sans-serif;
+}
+.climb-day {
+  font-weight: 600;
 }
 .climb-ctl input {
   width: 100%;

@@ -3,6 +3,7 @@
 import { createFx, INK } from './fx.js';
 import { createLetters } from './letters.js';
 import { createWorld } from './world.js';
+import { TOP, levelOf, startOf } from './curve.js';
 import { hero, day, habits, board, logs, devices, levels, everything, gates } from './scenes.js';
 
 const $ = (id) => document.getElementById(id);
@@ -41,17 +42,10 @@ $('world').addEventListener('webglcontextlost', () => {
   $('world').hidden = true;
 });
 
-// ---- XP, by the app's own curve: 700 XP is level 10 and 4500 XP is level 30 ----
+// ---- XP, by the app's own curve, in curve.js ----
 const earned = new Set();
 let xp = 0;
 let shownXp = 0;
-const STEEPNESS = Math.log(4500 / 700) / Math.log(29 / 9);
-const startOf = (level) => Math.round(700 * ((level - 1) / 9) ** STEEPNESS);
-const levelOf = (n) => {
-  let level = 1;
-  while (n >= startOf(level + 1)) level++;
-  return level;
-};
 const hud = $('hud');
 const hudAt = () => {
   const b = hud.getBoundingClientRect();
@@ -66,7 +60,7 @@ function showXp() {
   $('level').textContent = String(level);
   $('xp').textContent = String(xp);
   hud.querySelector('.hud-fill').style.strokeDasharray =
-    `${String((xp - base) / (startOf(level + 1) - base))} 1`;
+    `${String(level === TOP ? 1 : (xp - base) / (startOf(level + 1) - base))} 1`;
   if (xp)
     $('run').textContent =
       `You earned ${String(xp)} XP on the way here. Pick your device and earn the real thing.`;
