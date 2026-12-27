@@ -1089,33 +1089,19 @@ export function looks({ $, fx, INK, motion }) {
   };
 }
 
-// ---------------------------------------------------------------- free and Plus
-export function pricing({ $, fx, INK, motion, world, now, view }) {
-  const [free, plus] = $('tiers').children;
+// ---------------------------------------------------------------- everything, for nothing
+export function everything({ $, fx, INK, motion, world, now, view }) {
+  const card = $('everything');
   const price = $('price');
-  const table = $('versus');
-  const end = free.querySelector('.trail-end');
-  const hex = plus.querySelector('.trail-hex');
-  const rows = [...table.querySelectorAll('tbody tr')];
+  const hex = card.querySelector('.trail-hex');
+  const end = card.querySelector('.trail-end');
   let nextBolt = 0;
 
-  /** The jump from the last free stop to Plus. */
-  const jump = () => {
-    const a = middle(end);
-    const b = middle(hex);
+  const along = () => {
+    const a = middle(hex);
+    const b = middle(end);
     return [a.x, a.y, b.x, b.y];
   };
-
-  function arrive(card, from) {
-    card.classList.add('in');
-    card.animate(
-      [
-        { transform: `perspective(1200px) ${from}`, opacity: 0 },
-        { transform: 'perspective(1200px)', opacity: 1 },
-      ],
-      { duration: 700, easing: 'cubic-bezier(0.2, 1.3, 0.4, 1)' },
-    );
-  }
 
   function land() {
     const c = middle(hex);
@@ -1154,24 +1140,27 @@ export function pricing({ $, fx, INK, motion, world, now, view }) {
 
   return {
     frame() {
-      const line = innerHeight * 0.78;
-      if (!free.classList.contains('in') && free.getBoundingClientRect().top < line)
-        arrive(free, 'translate3d(-60%, 60px, -400px) rotateY(70deg)');
-      if (!plus.classList.contains('in') && plus.getBoundingClientRect().top < line) {
-        arrive(plus, 'translate3d(20%, 80px, 500px) rotateY(-50deg) rotateZ(8deg)');
+      if (!card.classList.contains('in') && card.getBoundingClientRect().top < innerHeight * 0.78) {
+        card.classList.add('in');
+        card.animate(
+          [
+            {
+              transform: 'perspective(1200px) translate3d(20%, 80px, 500px) rotateY(-50deg) rotateZ(8deg)',
+              opacity: 0,
+            },
+            { transform: 'perspective(1200px)', opacity: 1 },
+          ],
+          { duration: 700, easing: 'cubic-bezier(0.2, 1.3, 0.4, 1)' },
+        );
         slam();
-        setTimeout(() => motion.on && visible(plus) && land(), 420);
+        setTimeout(() => motion.on && visible(card) && land(), 420);
       }
-      const near = visible(plus);
-      plus.classList.toggle('near', near);
-      if (near && plus.classList.contains('in') && now() > nextBolt && nextBolt) {
+      const near = visible(card);
+      card.classList.toggle('near', near);
+      if (near && nextBolt && now() > nextBolt) {
         nextBolt = now() + 1.6 + Math.random() * 2.4;
-        fx.bolt(jump, { color: INK.gold, life: 0.4, wild: 12 });
+        fx.bolt(along, { color: INK.gold, life: 0.4, wild: 12 });
       }
-      if (visible(table))
-        for (const r of rows)
-          if (!r.classList.contains('in') && r.getBoundingClientRect().top < innerHeight * 0.9)
-            r.classList.add('in');
     },
   };
 }

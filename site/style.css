@@ -1466,24 +1466,15 @@ h1 {
 .top-link:hover {
   color: var(--gold);
 }
-.tiers {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: 20px;
-}
 .tier {
-  --c: var(--cyan);
+  --c: var(--gold);
   position: relative;
   display: flex;
   flex-direction: column;
   padding: 0 clamp(20px, 2.8vw, 40px) clamp(28px, 2.8vw, 40px);
   overflow: hidden;
-  background: var(--surface);
-  clip-path: var(--cut-lg);
-}
-.tier.plus {
-  --c: var(--gold);
   background: #171024;
+  clip-path: var(--cut-lg);
 }
 .live .tier:not(.in) {
   opacity: 0;
@@ -1491,7 +1482,7 @@ h1 {
 .tier > :not(.rays) {
   position: relative;
 }
-/* The road runs through both cards: five stops for free, then Plus and on past the edge. */
+/* The road runs through the card and on past both edges. */
 .trail {
   display: block;
   flex: none;
@@ -1521,17 +1512,11 @@ h1 {
   transform-box: fill-box;
   transform-origin: center;
 }
-.free .trail-stops path {
-  fill: var(--cyan);
-}
-/* The three projects a free user earns by levelling up. */
-.free .trail-stops .later {
-  fill: var(--surface);
-}
 .trail-hex path:first-child {
   fill: var(--gold);
 }
-.trail .trail-cross {
+.trail .trail-tick {
+  fill: none;
   stroke: var(--surface);
   stroke-width: 8;
 }
@@ -1556,39 +1541,19 @@ h1 {
     900 clamp(26px, 2.6vw, 38px) / 1.05 Orbitron,
     sans-serif;
 }
-.plus-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 20px;
-}
-.soon {
-  padding: 6px 16px;
-  background: var(--surface);
-  color: var(--gold);
-  font-weight: 600;
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-}
 .price {
   display: block;
   margin-top: 14px;
+  width: fit-content;
   font:
-    900 clamp(72px, 9.6vw, 148px) / 1 Orbitron,
+    900 clamp(120px, 17vw, 260px) / 1 Orbitron,
     sans-serif;
   letter-spacing: -0.04em;
   white-space: nowrap;
   color: var(--c);
   perspective: 600px;
 }
-.free .price {
-  font-size: clamp(72px, 7vw, 108px);
-}
-.plus .price {
-  width: fit-content;
-  font-size: clamp(100px, 13.6vw, 204px);
-}
-.live .plus .price {
+.live .price {
   cursor: pointer;
 }
 .price i {
@@ -1601,14 +1566,23 @@ h1 {
   font-size: clamp(18px, 1.5vw, 21px);
   font-weight: 600;
 }
+.tier-in {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(28px, 5vw, 80px);
+}
+.tier-in .btn {
+  margin-top: 28px;
+  background: var(--gold);
+}
+.tier-in .btn:hover {
+  background: #fff;
+}
 .perks {
   display: grid;
-  gap: 12px;
-  margin: 28px 0;
-}
-.plus .perks {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 24px;
+  gap: 16px 28px;
 }
 .perks li {
   position: relative;
@@ -1625,109 +1599,6 @@ h1 {
   background: var(--c);
   transform: rotate(45deg);
 }
-.tier .btn,
-.small-print {
-  margin-top: auto;
-}
-.small-print {
-  font-size: 16px;
-  color: var(--muted);
-}
-.versus {
-  width: 100%;
-  margin-top: 20px;
-  border-spacing: 0;
-  background: var(--surface);
-  clip-path: var(--cut-lg);
-  line-height: 1.35;
-}
-.versus caption {
-  padding: 80px 0 26px;
-  text-align: left;
-  font:
-    900 clamp(28px, 3.4vw, 48px) / 1 Orbitron,
-    sans-serif;
-  text-shadow: 0 0 30px var(--surface);
-}
-.versus th,
-.versus td {
-  padding: 17px clamp(10px, 2vw, 28px);
-  text-align: left;
-  font-weight: 400;
-}
-.versus tbody th {
-  padding-left: clamp(16px, 2.8vw, 40px);
-  font-weight: 600;
-}
-.versus small {
-  display: block;
-  color: var(--muted);
-  font-size: 15px;
-  font-weight: 400;
-}
-.versus caption small {
-  max-width: 34em;
-  margin-top: 8px;
-  font:
-    400 16px / 1.45 Oxanium,
-    sans-serif;
-}
-.versus thead small {
-  margin-top: 6px;
-  font:
-    400 14px / 1.25 Oxanium,
-    sans-serif;
-}
-.versus td small {
-  color: inherit;
-}
-.versus thead tr > th {
-  padding-block: 28px 18px;
-  font:
-    900 clamp(18px, 2vw, 28px) / 1 Orbitron,
-    sans-serif;
-  color: var(--cyan);
-}
-.versus thead tr > th:last-child {
-  color: var(--gold);
-}
-.versus tr > :nth-child(2) {
-  width: 24%;
-}
-.versus tr > :nth-child(3) {
-  width: 32%;
-  background: #241a2b;
-  font-weight: 600;
-}
-.versus tbody tr > * {
-  border-top: 2px solid var(--raised);
-}
-@media (hover: hover) {
-  .versus tbody tr:hover > * {
-    background: var(--next);
-  }
-}
-.versus tbody tr:last-child > * {
-  padding-bottom: 32px;
-}
-.yes,
-.no {
-  display: block;
-  width: 26px;
-  height: 26px;
-}
-.yes {
-  background: var(--cyan)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7' fill='none' stroke='%2307060f' stroke-width='3.5'/%3E%3C/svg%3E")
-    center / 20px no-repeat;
-  clip-path: polygon(7px 0, 100% 0, 100% 19px, 19px 100%, 0 100%, 0 7px);
-}
-td:last-child .yes {
-  background-color: var(--gold);
-}
-.no {
-  background: linear-gradient(var(--muted), var(--muted)) center / 16px 3px no-repeat;
-}
 @keyframes trail-draw {
   from {
     stroke-dashoffset: 1;
@@ -1741,12 +1612,6 @@ td:last-child .yes {
 @keyframes rays-turn {
   to {
     transform: rotate(360deg);
-  }
-}
-@keyframes value-pop {
-  from {
-    transform: translateX(40px) scale(0.6);
-    opacity: 0;
   }
 }
 .live .in .trail-lit {
@@ -1776,15 +1641,6 @@ td:last-child .yes {
 }
 .live .near .rays::before {
   animation-play-state: running;
-}
-.live .versus tbody tr:not(.in) td {
-  opacity: 0;
-}
-.live .versus .in td {
-  animation: value-pop 0.45s var(--out) backwards;
-}
-.live .versus .in td:last-child {
-  animation-delay: 0.1s;
 }
 
 /* ---- download ---- */
@@ -2220,7 +2076,7 @@ details p {
   .split,
   .logs-copy,
   .logs-grid,
-  .tiers,
+  .tier-in,
   .look-grid,
   .steps,
   .faq {
@@ -2311,7 +2167,7 @@ details p {
     bottom: -3%;
     width: 38%;
   }
-  .plus .perks {
+  .perks {
     grid-template-columns: minmax(0, 1fr);
   }
   .camps li {
@@ -2339,19 +2195,6 @@ details p {
   }
   .slots li {
     height: 58px;
-  }
-  .free .price {
-    font-size: clamp(52px, 19vw, 110px);
-  }
-  .plus .price {
-    font-size: clamp(64px, 23.5vw, 150px);
-  }
-  .versus th,
-  .versus td {
-    padding-inline: 10px;
-  }
-  .versus tbody th {
-    padding-left: 16px;
   }
   /* The tip box needs every pixel of a narrow phone. */
   .tip-box.open {
