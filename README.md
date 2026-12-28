@@ -22,8 +22,8 @@ Windows 10 or 11 (64-bit), or a phone or tablet with Android 10 or newer.
 
 ## What you can do with it
 
-- **Today.** Tasks and habits in the order of your day, with the next one marked. Reminders and alarms ring on time.
-- **Habits.** A day off you planned doesn't break the streak, and a missed day never costs XP.
+- **Today.** Tasks and habits in the order of your day, with the next one marked. Set a reminder or an alarm for anything with a time.
+- **Habits.** Days off don't count against a habit, and a missed day never costs XP.
 - **Projects.** One page for each, with its board, milestones, files, links and logs.
 - **Logs.** Notes and diaries, typed or handwritten with a pen or a finger. On Android, Questline can turn handwriting into text.
 - **Levels.** There are 70. They unlock avatars and frames, nothing else.

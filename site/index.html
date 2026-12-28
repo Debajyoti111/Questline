@@ -93,16 +93,24 @@
             </li>
           </ul>
           <p class="demo-foot" id="say" role="status">Go on, tick one.</p>
+          <div class="swatches" id="swatches" role="group" aria-label="Look of this page">
+            <button type="button" data-wear="handheld" aria-label="Handheld" title="Handheld"></button>
+            <button type="button" data-wear="line" aria-label="The Line" title="The Line"></button>
+            <button type="button" data-wear="paper" aria-label="Squared Paper" title="Squared Paper"></button>
+            <button type="button" data-wear="neon" aria-label="Neon" title="Neon"></button>
+            <button type="button" data-wear="minimal" aria-label="Minimal" title="Minimal"></button>
+            <a href="#looks">Five looks</a>
+          </div>
         </div>
       </section>
 
       <section class="inside wrap" id="inside">
         <div class="in-today">
           <div>
-            <h2>Today</h2>
+            <h2>Your day</h2>
             <p>
-              Tasks and habits in the order of your day, with the next one marked. Reminders and
-              alarms ring on time.
+              Tasks and habits in the order of your day, with the next one marked. Set
+              a reminder or an alarm for anything with a time.
             </p>
           </div>
           <div class="screen">
@@ -124,8 +132,8 @@
             <div>
               <h2>Habits</h2>
               <p>
-                Every habit shows its last seven days. A day off you planned doesn't break the
-                streak, and a missed day never costs XP.
+                Every habit shows its last seven days. Days off don't count against
+                a habit, and a missed day never costs XP.
               </p>
             </div>
             <div class="screen crop">
@@ -235,7 +243,7 @@
           </div>
           <label class="wipe"
             ><span>Dark</span
-            ><input type="range" id="wipe-in" min="0" max="100" value="55" aria-label="Show more of the light version" /><span
+            ><input type="range" id="wipe-in" min="0" max="100" value="0" aria-label="Show more of the light version" /><span
               >Light</span
             ></label
           >
@@ -247,7 +255,7 @@
           <h2>70 levels</h2>
           <p>
             Levels only unlock avatars and frames. You start with 3 avatars and can earn 19 more, plus
-            14 frames. Using the app every day gets you to the top in about five months.
+            14 frames. Two habits a day get you to level 70 in about five months.
           </p>
           <div class="worn" aria-hidden="true">
             <img data-worn="avatar" src="looks/avatar-seraph.svg" width="100" height="100" alt="" />
@@ -261,7 +269,7 @@
             ><span class="sr">Level</span
             ><input type="range" id="climb-in" min="1" max="70" value="70"
           /></label>
-          <p class="small" id="climb-day">Around day 150 for a regular user</p>
+          <p class="small" id="climb-day">Around day 150, at two habits a day</p>
         </div>
         <div class="look-sets" id="look-sets">
           <h3>Avatars <b id="climb-avatars">22</b> of 22</h3>
@@ -493,8 +501,7 @@
         <h2>It costs nothing</h2>
         <div>
           <p class="lead">
-            Questline is free on Windows and Android, with every feature. There is no paid version. If
-            you like it, you can <a href="#tip">leave a tip</a>.
+            Questline is free on Windows and Android. There is no paid version. If you like it, you can <a href="#tip">leave a tip</a>.
           </p>
           <dl class="facts">
             <div>
@@ -514,7 +521,7 @@
             </div>
             <div>
               <dt>Backups</dt>
-              <dd>Save a backup file, or export your data to open somewhere else.</dd>
+              <dd>Save a backup file and restore it on this device or another one.</dd>
             </div>
             <div>
               <dt>AI assistants</dt>
@@ -614,7 +621,7 @@
           <details>
             <summary>Is it free?</summary>
             <p>
-              Yes, all of it. Every feature is free, with no ads. If you already have Questline, you
+              Yes, and there are no ads. If you already have Questline, you
               keep it free. <a href="terms.html#free">Read the promise</a>.
             </p>
           </details>

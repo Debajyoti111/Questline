@@ -8,7 +8,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 // ---- the list at the top ----
 const quests = [...$('quests').children];
-// What the app gives: 15 for a habit, 20 for a task, and 30 more when the day's list is empty.
+// What the app gives: 15 for a habit, 20 for a task, and 30 more when the day's habits are done.
 const XP = [15, 20, 15, 20];
 const SWEEP = 30;
 
@@ -23,10 +23,10 @@ function showQuests(touched) {
   [...$('blocks').children].forEach((el, i) => el.classList.toggle('on', i < n));
   $('count').textContent = `${String(n)}/${String(quests.length)}`;
   if (!touched) return;
-  const all = n === quests.length;
-  const xp = done.reduce((sum, d, i) => sum + (d ? XP[i] : 0), all ? SWEEP : 0);
-  $('say').textContent = all
-    ? `Everything done, which pays 30 extra. ${String(xp)} XP, level ${String(levelOf(xp))}.`
+  const swept = done[0] && done[2];
+  const xp = done.reduce((sum, d, i) => sum + (d ? XP[i] : 0), swept ? SWEEP : 0);
+  $('say').textContent = swept
+    ? `Both habits done, which pays 30 extra. ${String(xp)} XP, level ${String(levelOf(xp))}.`
     : `${String(xp)} XP, level ${String(levelOf(xp))}.`;
 }
 $('quests').addEventListener('click', (e) => {
@@ -40,6 +40,9 @@ showQuests(false);
 // ---- looks: the page and its pictures change together ----
 function wearLook(look) {
   root.dataset.look = look;
+  $('look-pick').querySelector(`[value='${look}']`).checked = true;
+  for (const b of $('swatches').querySelectorAll('button'))
+    b.setAttribute('aria-pressed', String(b.dataset.wear === look));
   for (const img of document.querySelectorAll('[data-shot]')) {
     const { shot } = img.dataset;
     img.previousElementSibling.srcset = `shots/${look}-${shot}-dark.webp`;
@@ -48,8 +51,7 @@ function wearLook(look) {
   for (const img of document.querySelectorAll('[data-pair]'))
     img.src = `shots/${look}-${img.dataset.pair}.webp`;
 }
-$('look-pick').addEventListener('change', (e) => {
-  const look = e.target.value;
+function pickLook(look) {
   try {
     localStorage.setItem('questline.look', look);
   } catch {
@@ -58,10 +60,13 @@ $('look-pick').addEventListener('change', (e) => {
   if (document.startViewTransition && !calm.matches)
     document.startViewTransition(() => wearLook(look));
   else wearLook(look);
+}
+$('look-pick').addEventListener('change', (e) => pickLook(e.target.value));
+$('swatches').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (b) pickLook(b.dataset.wear);
 });
-const look = root.dataset.look ?? 'handheld';
-$('look-pick').querySelector(`[value='${look}']`).checked = true;
-if (look !== 'handheld') wearLook(look);
+wearLook(root.dataset.look ?? 'handheld');
 
 const wipe = $('wipe-in');
 const showWipe = () => $('rig').style.setProperty('--wipe', `${wipe.value}%`);
@@ -86,7 +91,7 @@ function showLevel(pick) {
   $('climb-day').textContent =
     level === 1
       ? 'Where everybody starts'
-      : `Around day ${String(Math.ceil(startOf(level) / REGULAR_DAY))} for a regular user`;
+      : `Around day ${String(Math.ceil(startOf(level) / REGULAR_DAY))}, at two habits a day`;
   slide.setAttribute('aria-valuetext', `Level ${String(level)}, ${rankOf(level)}`);
   const names = [];
   for (const kind of ['avatar', 'frame']) {
@@ -106,6 +111,9 @@ function showLevel(pick) {
       l.el.classList.toggle('has', l.level <= level);
       l.el.setAttribute('aria-pressed', String(l === worn));
     }
+    // On a phone the pictures are a strip; keep the worn one in sight.
+    const strip = worn?.el.closest('ul');
+    if (strip) strip.scrollLeft = worn.el.offsetLeft - strip.clientWidth / 2;
   }
   $('look-names').textContent = names.join(' and ');
 }

@@ -286,7 +286,7 @@ a:hover {
   text-decoration-color: var(--now);
 }
 :focus-visible {
-  outline: 3px solid var(--now);
+  outline: 3px solid var(--text);
   outline-offset: 3px;
 }
 h1,
@@ -375,6 +375,11 @@ dt {
     display: none;
   }
 }
+@media (max-width: 359px) {
+  .top nav a[href='#looks'] {
+    display: none;
+  }
+}
 
 .btn {
   display: inline-flex;
@@ -396,6 +401,11 @@ dt {
 .line-btn {
   background: var(--bg);
   color: var(--accent);
+}
+/* The cut corners would cut an outside ring off, so it goes inside. */
+:root[data-look='neon'] :is(.btn, .gate):focus-visible {
+  outline-color: currentColor;
+  outline-offset: -8px;
 }
 .btn:active,
 .gate:active {
@@ -578,6 +588,54 @@ dt {
   min-height: 3em;
   margin-top: 14px;
   color: var(--muted);
+}
+/* Each swatch wears its own look: the ground, and the mark for now. */
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+:root:not(.js) .swatches button {
+  display: none;
+}
+.swatches button {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--rule);
+  background: linear-gradient(var(--dot), var(--dot)) center / 14px 14px no-repeat var(--ground);
+}
+.swatches [aria-pressed='true'] {
+  border-color: var(--text);
+}
+.swatches a {
+  margin-left: 6px;
+  padding-block: 10px;
+}
+[data-wear='handheld'] {
+  --ground: #d5dea6;
+  --dot: #1a2c1e;
+}
+[data-wear='line'] {
+  --ground: #0f5561;
+  --dot: #ffcf33;
+}
+[data-wear='paper'] {
+  --ground: #f3f7fb;
+  --dot: #1d44b8;
+}
+[data-wear='neon'] {
+  --ground: #0b0d10;
+  --dot: #ff7a45;
+}
+[data-wear='minimal'] {
+  --ground: #ffffff;
+  --dot: #1c6142;
+}
+:root:is([data-look='neon'], [data-look='minimal']) :is([aria-pressed='true'] .box, .blocks .on) {
+  border-color: var(--accent);
+  background: var(--accent);
 }
 @media (max-width: 900px) {
   .hero {
@@ -802,6 +860,7 @@ input[type='range']::-moz-range-thumb {
   margin-top: 36px;
 }
 .look-list {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
   gap: 6px;
@@ -845,6 +904,18 @@ input[type='range']::-moz-range-thumb {
 @media (max-width: 900px) {
   .levels {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* On a phone the pictures are a strip of two rows that scrolls sideways. */
+@media (max-width: 560px) {
+  .js .look-list {
+    grid-auto-columns: 82px;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-template-rows: auto auto;
+    margin-right: calc(-1 * var(--gutter));
+    overflow-x: auto;
   }
 }
 
@@ -893,6 +964,9 @@ input[type='range']::-moz-range-thumb {
 :root:is([data-look='neon'], [data-look='minimal']) .download {
   background: var(--lift);
   color: var(--text);
+}
+.download :focus-visible {
+  outline-color: currentColor;
 }
 .gates {
   display: grid;
