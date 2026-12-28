@@ -7,15 +7,15 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; connect-src https://api.github.com; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://buyatreat.com"
     />
-    <title>Questline: level up your day</title>
+    <title>Questline: a to-do list that gives you XP</title>
     <meta
       name="description"
-      content="Tasks, habits, projects and diaries on one line that lights up as you go. Download Questline free for Windows and Android, with everything included."
+      content="Tasks, habits, projects and diaries for Windows and Android. Tick things off, earn XP, unlock avatars. Free, works offline, no sign-up."
     />
-    <meta property="og:title" content="Questline: level up your day" />
+    <meta property="og:title" content="Questline: a to-do list that gives you XP" />
     <meta
       property="og:description"
-      content="Tasks, habits, projects and diaries on one line that lights up as you go. Free for Windows and Android, with everything included."
+      content="Tasks, habits, projects and diaries for Windows and Android. Free, works offline, no sign-up."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://questline.azublazestudios.com/" />
@@ -24,1049 +24,681 @@
       content="https://questline.azublazestudios.com/shots/share.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#07060f" />
+    <meta name="theme-color" content="#d5dea6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17271c" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://questline.azublazestudios.com/" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      href="fonts/orbitron-latin-wght-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <script src="js/look.js"></script>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
     <a class="skip" href="#download">Skip to download</a>
-    <canvas id="world" aria-hidden="true"></canvas>
-    <canvas id="fx" aria-hidden="true"></canvas>
-
-    <div class="curtain" aria-hidden="true"></div>
-    <header class="top">
+    <header class="top wrap" id="top">
       <a class="brand" href="#top" aria-label="Questline, back to the top">
-        <svg class="logo" viewBox="0 0 512 512" width="40" height="40" aria-hidden="true">
-          <defs>
-            <radialGradient id="l-bg" gradientUnits="userSpaceOnUse" cx="184" cy="154" r="486">
-              <stop offset="0" stop-color="#33268a" />
-              <stop offset="0.55" stop-color="#17103f" />
-              <stop offset="1" stop-color="#090616" />
-            </radialGradient>
-            <radialGradient id="l-halo" gradientUnits="userSpaceOnUse" cx="380" cy="380" r="230">
-              <stop offset="0" stop-color="#ff4fd8" stop-opacity="0.5" />
-              <stop offset="0.45" stop-color="#d03fd8" stop-opacity="0.2" />
-              <stop offset="1" stop-color="#8b3fd8" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient
-              id="l-ring"
-              gradientUnits="userSpaceOnUse"
-              x1="108"
-              y1="108"
-              x2="312"
-              y2="312"
-            >
-              <stop offset="0" stop-color="#3af2ff" />
-              <stop offset="0.42" stop-color="#4c9dff" />
-              <stop offset="0.74" stop-color="#8f63ff" />
-              <stop offset="1" stop-color="#e04df0" />
-            </linearGradient>
-            <linearGradient
-              id="l-trail"
-              gradientUnits="userSpaceOnUse"
-              x1="244"
-              y1="244"
-              x2="380"
-              y2="380"
-            >
-              <stop offset="0" stop-color="#ff3fc8" />
-              <stop offset="0.5" stop-color="#ff62b8" />
-              <stop offset="1" stop-color="#ffc46b" />
-            </linearGradient>
-            <linearGradient
-              id="l-star"
-              gradientUnits="userSpaceOnUse"
-              x1="294"
-              y1="294"
-              x2="466"
-              y2="466"
-            >
-              <stop offset="0" stop-color="#fffdf0" />
-              <stop offset="1" stop-color="#ffd467" />
-            </linearGradient>
-          </defs>
-          <clipPath id="l-shape">
-            <path
-              d="M278.78 331.1A142 142 0 1 1 331.1 278.78L285.91 233.58A82 82 0 1 0 233.58 285.91Z"
-            />
-          </clipPath>
-          <rect width="512" height="512" rx="116" fill="url(#l-bg)" />
-          <rect width="512" height="512" rx="116" fill="url(#l-halo)" />
-          <path
-            class="logo-track"
-            d="M278.78 331.1A142 142 0 1 1 331.1 278.78L285.91 233.58A82 82 0 1 0 233.58 285.91Z"
-          />
-          <g clip-path="url(#l-shape)">
-            <path
-              class="logo-ring"
-              d="M287.2 287.2A112 112 0 1 1 287.21 287.19"
-              pathLength="100"
-              fill="none"
-              stroke="url(#l-ring)"
-              stroke-width="80"
-            />
-          </g>
-          <path
-            class="logo-trail"
-            d="M234.87 249.01L350.13 388.31L388.31 350.13L249.01 234.87A10 10 0 0 0 234.87 249.01Z"
-            fill="url(#l-trail)"
-          />
-          <path
-            class="logo-star"
-            d="M380 294Q399.78 360.22 466 380Q399.78 399.78 380 466Q360.22 399.78 294 380Q360.22 360.22 380 294Z"
-            fill="url(#l-star)"
-          />
+        <svg class="mark" viewBox="60 60 430 430" width="34" height="34" aria-hidden="true">
+          <path d="M273.45 338.51A146 146 0 1 1 338.51 273.45L285.07 220.02A78 78 0 1 0 220.02 285.07Z" />
+          <path d="M230.63 250.43L330 372L372 330L250.43 230.63A14 14 0 0 0 230.63 250.43Z" />
+          <path class="mark-star" d="M380 280Q407 353 480 380Q407 407 380 480Q353 407 280 380Q353 353 380 280Z" />
         </svg>
         <span>Questline</span>
       </a>
-      <button class="chip" id="motion" type="button" aria-pressed="true" hidden>
-        <span class="chip-dot"></span><span class="chip-text">Animations on</span>
-      </button>
-      <div class="hud" id="hud" hidden>
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <circle class="hud-track" cx="24" cy="24" r="20" pathLength="1" />
-          <circle class="hud-fill" cx="24" cy="24" r="20" pathLength="1" />
-        </svg>
-        <span class="hud-level" id="level">1</span>
-        <span class="hud-xp"><b id="xp">0</b> XP</span>
-      </div>
-      <a class="top-link" href="#pricing">What you get</a>
-      <a class="btn small" href="#download">Download</a>
+      <nav aria-label="Page">
+        <a href="#looks">Looks</a>
+        <a href="#levels">Levels</a>
+        <a href="#download">Download</a>
+      </nav>
     </header>
 
-    <main id="top">
-      <section class="hero" data-stop data-dim="1" data-sun="0.42">
+    <main>
+      <section class="hero wrap">
         <div class="hero-text">
-          <h1 data-letters>Level up your day</h1>
+          <h1>A to-do list that gives you XP</h1>
           <p class="lead">
-            Tasks, habits, projects and diaries sit on one line. Finish something and the line
-            lights up, you earn XP, and tomorrow is easier to start.
+            Tasks, habits, projects and diaries, on Windows and Android. Tick something off and you
+            get XP. Enough XP unlocks avatars and frames.
           </p>
           <div class="actions" id="hero-actions">
-            <a
-              class="btn cyan"
-              data-os="windows"
-              href="https://github.com/Debajyoti111/Questline/releases/latest/download/Questline-Setup.exe"
-              ><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 5.5l7-1V11H3zM12 4.2L21 3v8h-9zM3 13h7v6.5l-7-1zM12 13h9v8l-9-1.2z" />
-              </svg>
-              Get it for Windows</a
-            >
-            <a
-              class="btn pink"
-              data-os="android"
-              href="https://github.com/Debajyoti111/Questline/releases/latest/download/Questline.apk"
-              ><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 2h10v20H7zM9 5h6v12H9zM11 18.5h2v1.5h-2z" fill-rule="evenodd" />
-              </svg>
-              Get it for Android</a
-            >
+            <a class="btn" data-os="windows" href="https://github.com/Debajyoti111/Questline/releases/latest/download/Questline-Setup.exe">Get it for Windows</a>
+            <a class="btn line-btn" data-os="android" href="https://github.com/Debajyoti111/Questline/releases/latest/download/Questline.apk">Get it for Android</a>
           </div>
-          <p class="free-line"><b>Completely free.</b> Every feature, no ads, no sign-up.</p>
+          <p class="small">Free. No ads, no sign-up.</p>
         </div>
-
-        <div class="hero-phone">
-          <div class="phone" id="phone">
-            <div class="phone-in">
-              <div class="p-head">
-                <strong>Today</strong>
-                <span class="p-dial" id="dial"><b id="dial-n">0/4</b></span>
-              </div>
-              <p class="p-goal" id="goal">4 to go for a <em>daily sweep</em></p>
-              <ul class="line" id="quests">
-                <li>
-                  <button type="button" aria-pressed="false">
-                    Morning run<small>07:00</small>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" aria-pressed="false">
-                    Reply to Jonas<small>09:30</small>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" aria-pressed="false">
-                    Read 20 pages<small>Habit</small>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" aria-pressed="false">
-                    Find an app that sticks<small>Today</small>
-                  </button>
-                </li>
-              </ul>
-              <p class="p-hint" id="hint">Go on, tick one</p>
-            </div>
+        <div class="demo" id="demo">
+          <div class="demo-head">
+            <strong>Today</strong>
+            <span class="blocks" id="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <b id="count">0/4</b>
           </div>
-        </div>
-      </section>
-
-      <section class="day" id="day" data-stop data-dim="0.95" data-sun="0">
-        <div class="day-stage">
-          <div class="day-copy">
-            <h2 data-letters>Your day is one line</h2>
-            <p>
-              Tasks and habits sit on it in order. Finish one and the light runs on to the next.
-            </p>
-          </div>
-          <div class="clock" id="clock" aria-hidden="true">07:00</div>
-          <ol class="flight" id="flight">
-            <li><b>Morning run</b><span>Habit</span><time>07:00</time></li>
-            <li><b>Reply to Jonas</b><span>Inbox</span><time>09:30</time></li>
-            <li><b>Design the hero</b><span>Launch the portfolio</span><time>11:00</time></li>
+          <ul class="quests" id="quests">
             <li>
-              <b>Build the project grid</b><span>Launch the portfolio</span><time>14:00</time>
+              <button type="button" aria-pressed="false">
+                <i class="box"></i><span><b>Morning run</b><small>Habit</small></span><time>07:00</time>
+              </button>
             </li>
-            <li><b>Practice guitar</b><span>Habit</span><time>18:30</time></li>
-            <li><b>Book the race</b><span>Half marathon</span><time>20:00</time></li>
-          </ol>
+            <li>
+              <button type="button" aria-pressed="false">
+                <i class="box"></i><span><b>Reply to Jonas</b><small>Inbox</small></span><time>09:30</time>
+              </button>
+            </li>
+            <li>
+              <button type="button" aria-pressed="false">
+                <i class="box"></i><span><b>Practice guitar</b><small>Habit</small></span><time>18:30</time>
+              </button>
+            </li>
+            <li>
+              <button type="button" aria-pressed="false">
+                <i class="box"></i><span><b>Book the race</b><small>Half marathon</small></span><time>20:00</time>
+              </button>
+            </li>
+          </ul>
+          <p class="demo-foot" id="say" role="status">Go on, tick one.</p>
+          <div class="swatches" id="swatches" role="group" aria-label="Look of this page">
+            <button type="button" data-wear="handheld" aria-label="Handheld" title="Handheld"></button>
+            <button type="button" data-wear="line" aria-label="The Line" title="The Line"></button>
+            <button type="button" data-wear="paper" aria-label="Squared Paper" title="Squared Paper"></button>
+            <button type="button" data-wear="neon" aria-label="Neon" title="Neon"></button>
+            <button type="button" data-wear="minimal" aria-label="Minimal" title="Minimal"></button>
+            <a href="#looks">Five looks</a>
+          </div>
         </div>
       </section>
 
-      <section class="habits" id="habits" data-stop data-dim="0.55" data-sun="-0.3">
-        <div class="wrap">
-          <div class="split">
-            <h2 data-letters>Charge the week</h2>
+      <section class="inside wrap" id="inside">
+        <div class="in-today">
+          <div>
+            <h2>Your day</h2>
             <p>
-              Drag across the days. Every habit in the app shows its week like this, and a planned
-              day off never breaks your streak.
+              Tasks and habits in the order of your day, with the next one marked. Set
+              a reminder or an alarm for anything with a time.
             </p>
           </div>
-          <div class="week" id="week" role="group" aria-label="A week of a habit">
-            <button type="button" aria-pressed="false"><span>Mon</span></button>
-            <button type="button" aria-pressed="false"><span>Tue</span></button>
-            <button type="button" aria-pressed="false"><span>Wed</span></button>
-            <i class="rest"><span>Off</span></i>
-            <button type="button" aria-pressed="false"><span>Fri</span></button>
-            <button type="button" aria-pressed="false"><span>Sat</span></button>
-            <button type="button" aria-pressed="false"><span>Sun</span></button>
-          </div>
-          <canvas
-            class="heat"
-            id="heat"
-            role="img"
-            aria-label="Days drawn as blocks, taller on fuller days"
-          ></canvas>
-          <p class="heat-note" id="heat-note">One block a day, taller when you did more.</p>
-        </div>
-      </section>
-
-      <section class="projects" id="projects" data-stop data-dim="0.6" data-sun="0.3">
-        <div class="wrap">
-          <div class="split">
-            <h2 data-letters>Throw it in Done</h2>
-            <p>
-              A project keeps its board, milestones, files, links and logs in one place. Grab a card
-              and fling it.
-            </p>
-          </div>
-          <div class="road" aria-hidden="true">
-            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-              <path d="M0 60C120 60 130 92 240 92S420 28 540 28 720 92 840 92 1000 40 1200 40" />
-              <path
-                id="road-lit"
-                pathLength="1"
-                d="M0 60C120 60 130 92 240 92S420 28 540 28 720 92 840 92 1000 40 1200 40"
+          <div class="screen">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-today-dark.webp" />
+              <img
+                data-shot="today"
+                src="shots/handheld-today-light.webp"
+                width="540"
+                height="1129"
+                loading="lazy"
+                alt="The Today screen on a phone: a week of dates, then eight tasks and habits with their times"
               />
-            </svg>
-          </div>
-          <div class="board" id="board">
-            <div class="col">
-              <h3>To do</h3>
-              <button type="button" class="card">Buy the domain<small>Tue 29 Dec</small></button>
-              <button type="button" class="card">
-                Ask Mira for feedback<small>Sun 27 Dec</small>
-              </button>
-            </div>
-            <div class="col">
-              <h3>Doing</h3>
-              <button type="button" class="card">
-                Build the project grid<small>2 of 3 steps</small>
-              </button>
-              <button type="button" class="card">
-                Record a walkthrough<small>Sat 26 Dec</small>
-              </button>
-            </div>
-            <div class="col done">
-              <h3>Done</h3>
-            </div>
-          </div>
-          <p class="sr" role="status" id="board-say"></p>
-        </div>
-      </section>
-
-      <section class="logs" id="logs" data-stop data-dim="0.5" data-sun="-0.4">
-        <div class="wrap logs-grid">
-          <div class="logs-copy">
-            <h2 data-letters>Write it down</h2>
-            <p>
-              Notes and diaries live next to your tasks. Type, or take a pen and keep your own
-              handwriting.
-            </p>
-          </div>
-          <div class="book-side">
-            <div class="book" id="book" aria-label="A diary with four pages" role="group">
-              <div class="leaf">
-                <div class="page front cover"><strong>Everyday</strong><span>4 pages</span></div>
-                <div class="page back">
-                  <h3><b>21</b> Monday</h3>
-                  <p>Rest day. Soup, a film, early night.</p>
-                </div>
-              </div>
-              <div class="leaf">
-                <div class="page front">
-                  <h3><b>22</b> Tuesday</h3>
-                  <p>Guitar: the bridge is clean at 90 bpm. Try 100 tomorrow.</p>
-                </div>
-                <div class="page back">
-                  <h3><b>23</b> Wednesday</h3>
-                  <p>Finished the hero and it finally moves the way I pictured it.</p>
-                </div>
-              </div>
-              <div class="leaf">
-                <div class="page front">
-                  <h3><b>24</b> Thursday</h3>
-                  <p>Ran before sunrise. Cold hands, clear head. The river path was empty.</p>
-                </div>
-                <div class="page back cover"></div>
-              </div>
-            </div>
-            <div class="book-nav">
-              <button type="button" class="chip" id="page-back">Page back</button>
-              <button type="button" class="chip" id="page-next">Turn the page</button>
-            </div>
-          </div>
-          <div class="ink-side">
-            <div class="ink">
-              <canvas id="ink" role="img" aria-label="A sheet you can draw on"></canvas>
-              <span class="ink-hint" id="ink-hint">Draw here</span>
-            </div>
-            <div class="ink-tools">
-              <button
-                type="button"
-                class="pen c1"
-                aria-pressed="true"
-                aria-label="Cyan ink"
-              ></button>
-              <button
-                type="button"
-                class="pen c2"
-                aria-pressed="false"
-                aria-label="Pink ink"
-              ></button>
-              <button
-                type="button"
-                class="pen c3"
-                aria-pressed="false"
-                aria-label="Gold ink"
-              ></button>
-              <button type="button" class="chip" id="ink-clear">Blow it away</button>
-            </div>
+            </picture>
           </div>
         </div>
-      </section>
-
-      <section class="devices" id="devices" data-stop data-dim="0.6" data-sun="0">
-        <div class="dev-scroll">
-          <div class="dev-stage">
-            <h2 data-letters>One quest, every screen</h2>
-            <div class="rig" id="rig">
-              <figure class="dev pc">
-                <div class="screen">
-                  <img
-                    src="shots/pc-dark.webp"
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    alt="Questline on a PC: today's tasks on a line, with progress and activity beside it"
-                  />
-                  <img
-                    class="over"
-                    src="shots/pc-light.webp"
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    alt=""
-                  />
-                  <i class="wipe-bar"></i>
-                </div>
-              </figure>
-              <figure class="dev tablet">
-                <div class="screen">
-                  <img
-                    src="shots/tablet-dark.webp"
-                    width="900"
-                    height="1295"
-                    loading="lazy"
-                    alt="A project on a tablet, with its milestones drawn as a road"
-                  />
-                  <img
-                    class="over"
-                    src="shots/tablet-light.webp"
-                    width="900"
-                    height="1295"
-                    loading="lazy"
-                    alt=""
-                  />
-                  <i class="wipe-bar"></i>
-                </div>
-              </figure>
-              <figure class="dev mobile">
-                <div class="screen">
-                  <img
-                    src="shots/phone-dark.webp"
-                    width="600"
-                    height="1298"
-                    loading="lazy"
-                    alt="Habits on a phone, each with its week"
-                  />
-                  <img
-                    class="over"
-                    src="shots/phone-light.webp"
-                    width="600"
-                    height="1298"
-                    loading="lazy"
-                    alt=""
-                  />
-                  <i class="wipe-bar"></i>
-                </div>
-              </figure>
-            </div>
-            <label class="wipe-ctl"
-              ><span>Dark</span
-              ><input
-                type="range"
-                id="wipe-in"
-                min="0"
-                max="100"
-                value="38"
-                aria-label="Show the light theme"
-              /><span>Light</span></label
-            >
-          </div>
-          <div class="dev-run"></div>
-        </div>
-        <ul class="facts wrap">
-          <li>
-            <h3>Works offline</h3>
-            <p>
-              Everything is stored on your device, so it works without internet, on a plane too.
-            </p>
-          </li>
-          <li>
-            <h3>No account online</h3>
-            <p>Make a profile on your device and start. You need no email address.</p>
-          </li>
-          <li>
-            <h3>Sync if you want it</h3>
-            <p>
-              Copy your data between devices on the same Wi-Fi, or keep them in step through your
-              own Google Drive. Both are encrypted.
-            </p>
-          </li>
-        </ul>
-      </section>
-
-      <section class="levels" id="levels" data-stop data-dim="0.4" data-sun="-0.25">
-        <div class="wrap">
-          <div class="split">
-            <h2 data-letters>Climb to level 70</h2>
-            <p>
-              Every feature is open from day one. Levels are for showing off: you start with 3
-              avatars, and earn the other 19 and 14 frames just by using the app. A
-              regular user gets to the top in about five months.
-            </p>
-          </div>
-          <div class="climb" id="climb">
-            <svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-              <path class="climb-bed" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40" />
-            </svg>
-            <svg class="climb-lit" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="climb-line" x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0" stop-color="#5ef2ff" />
-                  <stop offset="1" stop-color="#ff5fd2" />
-                </linearGradient>
-                <linearGradient id="climb-hill" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0" stop-color="#ff5fd2" stop-opacity="0.55" />
-                  <stop offset="1" stop-color="#5ef2ff" stop-opacity="0.05" />
-                </linearGradient>
-              </defs>
-              <path class="climb-hill" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40V400H0Z" />
-              <path class="climb-line" id="climb-line-lit" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40" />
-            </svg>
-            <div class="climber" id="climber" aria-hidden="true">
-              <img data-worn="avatar" src="looks/avatar-seraph.svg" width="100" height="100" alt="" />
-              <img data-worn="frame" src="looks/frame-flames.svg" width="136" height="136" alt="" />
-            </div>
-            <ol class="camps" id="camps">
-              <li class="got" data-level="20">
-                <b>20</b><span>Trailblazer</span><small>22 days</small>
-              </li>
-              <li class="got" data-level="50">
-                <b>50</b><span>Champion</span><small>90 days</small>
-              </li>
-              <li class="got" data-level="70">
-                <b>70</b><span>Legend</span><small>5 months</small>
-              </li>
-            </ol>
-          </div>
-          <div class="climb-panel" id="looks">
-            <div class="look-now" id="look-now" aria-hidden="true">
-              <img data-worn="avatar" src="looks/avatar-seraph.svg" width="100" height="100" alt="" />
-              <img data-worn="frame" src="looks/frame-flames.svg" width="136" height="136" alt="" />
-            </div>
-            <div class="climb-say">
-              <p class="climb-level">
-                Level <b id="climb-level">70</b> <span id="climb-rank">Legend</span>
-              </p>
-              <p class="look-name" id="look-names">Seraph and Flames</p>
-              <label class="climb-ctl" id="climb-ctl"
-                ><span class="sr">Level</span
-                ><input type="range" id="climb-in" min="1" max="70" value="70"
-              /></label>
-              <p class="climb-day" id="climb-day">Around day 150 for a regular user</p>
-              <p class="climb-note">
-                Drag to climb, or pick a look to jump to it. The gold ones are animated, and wait
-                near the top.
+        <div class="in-rest">
+          <article>
+            <div>
+              <h2>Habits</h2>
+              <p>
+                Every habit shows its last seven days. Days off don't count against
+                a habit, and a missed day never costs XP.
               </p>
             </div>
-            <div class="look-sets" id="look-sets">
-              <h3>Avatars <b id="climb-avatars">22</b> of 22</h3>
-              <ul class="look-list avatars">
-                <li>
-                  <button type="button" data-look="avatar" data-level="1" aria-pressed="false">
-                    <img src="looks/avatar-kira.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Kira</b><span>Start</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="1" aria-pressed="false">
-                    <img src="looks/avatar-yuki.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Yuki</b><span>Start</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="1" aria-pressed="false">
-                    <img src="looks/avatar-ren.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Ren</b><span>Start</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="2" aria-pressed="false">
-                    <img src="looks/avatar-pip.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Pip</b><span>Level 2</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="6" aria-pressed="false">
-                    <img src="looks/avatar-sora.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Sora</b><span>Level 6</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="11" aria-pressed="false">
-                    <img src="looks/avatar-bolt.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Bolt</b><span>Level 11</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="15" aria-pressed="false">
-                    <img src="looks/avatar-mika.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Mika</b><span>Level 15</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="17" aria-pressed="false">
-                    <img src="looks/avatar-kit.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Kit</b><span>Level 17</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="21" aria-pressed="false">
-                    <img src="looks/avatar-jin.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Jin</b><span>Level 21</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="25" aria-pressed="false">
-                    <img src="looks/avatar-cosmo.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Cosmo</b><span>Level 25</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="28" aria-pressed="false">
-                    <img src="looks/avatar-boo.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Boo</b><span>Level 28</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="32" aria-pressed="false">
-                    <img src="looks/avatar-onyx.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Onyx</b><span>Level 32</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="36" aria-pressed="false">
-                    <img src="looks/avatar-drake.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Drake</b><span>Level 36</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="40" aria-pressed="false">
-                    <img src="looks/avatar-valor.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Valor</b><span>Level 40</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="42" data-moves aria-pressed="false">
-                    <img src="looks/avatar-ember.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Ember</b><span>Level 42</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="47" data-moves aria-pressed="false">
-                    <img src="looks/avatar-nova.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Nova</b><span>Level 47</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="51" data-moves aria-pressed="false">
-                    <img src="looks/avatar-tide.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Tide</b><span>Level 51</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="55" data-moves aria-pressed="false">
-                    <img src="looks/avatar-glitch.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Glitch</b><span>Level 55</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="57" data-moves aria-pressed="false">
-                    <img src="looks/avatar-luna.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Luna</b><span>Level 57</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="62" data-moves aria-pressed="false">
-                    <img src="looks/avatar-kage.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Kage</b><span>Level 62</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="66" data-moves aria-pressed="false">
-                    <img src="looks/avatar-ronin.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Ronin</b><span>Level 66</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="avatar" data-level="70" data-moves aria-pressed="false">
-                    <img src="looks/avatar-seraph.svg" width="100" height="100" loading="lazy" alt="" />
-                    <b>Seraph</b><span>Level 70</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-              </ul>
-              <h3>Frames <b id="climb-frames">14</b> of 14</h3>
-              <ul class="look-list frames">
-                <li>
-                  <button type="button" data-look="frame" data-level="4" aria-pressed="false">
-                    <img src="looks/frame-circuit.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Circuit</b><span>Level 4</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="frame" data-level="8" aria-pressed="false">
-                    <img src="looks/frame-laurel.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Laurel</b><span>Level 8</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="frame" data-level="13" aria-pressed="false">
-                    <img src="looks/frame-thorns.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Thorns</b><span>Level 13</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="frame" data-level="19" aria-pressed="false">
-                    <img src="looks/frame-stardust.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Stardust</b><span>Level 19</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="frame" data-level="23" aria-pressed="false">
-                    <img src="looks/frame-runes.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Runes</b><span>Level 23</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="frame" data-level="30" aria-pressed="false">
-                    <img src="looks/frame-crystal.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Crystal</b><span>Level 30</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="frame" data-level="34" aria-pressed="false">
-                    <img src="looks/frame-crown.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Crown</b><span>Level 34</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="frame" data-level="38" aria-pressed="false">
-                    <img src="looks/frame-wings.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Wings</b><span>Level 38</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="frame" data-level="45" data-moves aria-pressed="false">
-                    <img src="looks/frame-orbit.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Orbit</b><span>Level 45</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="frame" data-level="49" data-moves aria-pressed="false">
-                    <img src="looks/frame-aurora.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Aurora</b><span>Level 49</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="frame" data-level="53" data-moves aria-pressed="false">
-                    <img src="looks/frame-blossom.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Blossom</b><span>Level 53</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="frame" data-level="59" data-moves aria-pressed="false">
-                    <img src="looks/frame-voltage.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Voltage</b><span>Level 59</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="frame" data-level="64" data-moves aria-pressed="false">
-                    <img src="looks/frame-pulse.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Pulse</b><span>Level 64</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-look="frame" data-level="68" data-moves aria-pressed="false">
-                    <img src="looks/frame-flames.svg" width="136" height="136" loading="lazy" alt="" />
-                    <b>Flames</b><span>Level 68</span><span class="sr">, animated</span>
-                  </button>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="pricing" id="pricing" data-stop data-dim="0.45" data-sun="0.2">
-        <div class="wrap">
-          <div class="split">
-            <h2 data-letters>All of it, free</h2>
-            <p>
-              What you just scrolled through is the whole app, and it costs nothing. There is no paid
-              version, no trial and no locked feature, on Windows or Android.
-            </p>
-          </div>
-          <article class="tier" id="everything">
-            <div class="rays" aria-hidden="true"></div>
-            <svg class="trail" viewBox="0 0 640 110" aria-hidden="true">
-              <path class="trail-bed" d="M-600 55H-10C120 55 150 90 270 82S430 20 650 24H1800" />
-              <path
-                class="trail-lit"
-                pathLength="1"
-                d="M-600 55H-10C120 55 150 90 270 82S430 20 650 24H1800"
+            <div class="screen crop">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-habits-dark.webp" />
+              <img
+                data-shot="habits"
+                src="shots/handheld-habits-light.webp"
+                width="540"
+                height="1129"
+                loading="lazy"
+                alt="The Habits screen: four habits, each with seven days ticked or open"
               />
-              <g class="trail-stops">
-                <path d="M190 63l13 13-13 13-13-13z" />
-                <path d="M270 69l13 13-13 13-13-13z" />
-                <path d="M350 50l13 13-13 13-13-13z" />
-                <path d="M430 28l13 13-13 13-13-13z" />
-                <path d="M510 15l13 13-13 13-13-13z" />
-                <path class="trail-end" d="M590 11l13 13-13 13-13-13z" />
-              </g>
-              <g class="trail-hex">
-                <path d="M80 13l38 22v44l-38 22-38-22V35z" />
-                <path class="trail-tick" d="M62 58l13 13 24-26" />
-              </g>
-            </svg>
-            <div class="tier-in">
-              <div>
-                <h3>Questline</h3>
-                <p class="price" id="price">
-                  <span class="sr">$0</span><span aria-hidden="true"><i>$</i><i>0</i></span>
-                </p>
-                <p class="price-note">Every feature included, with no ads</p>
-                <a class="btn" href="#download">Download it free</a>
-                <a class="tip-link" href="#tip">Like it? Leave a tip</a>
-              </div>
-              <ul class="perks">
-                <li>Tasks, habits, projects and diaries without a limit</li>
-                <li>Reminders and alarms that ring on time</li>
-                <li>Online sync through your own storage</li>
-                <li>Sync over your own Wi-Fi</li>
-                <li>More than one profile</li>
-                <li>Your own profile picture</li>
-                <li>Handwriting into text, on Android</li>
-                <li>AI assistants, on Windows</li>
-                <li>The Neon and Minimal styles, light and dark</li>
-                <li>Your whole year of activity</li>
-                <li>Backups and export</li>
-                <li>No ads and no sign-up</li>
-              </ul>
+            </picture>
+            </div>
+          </article>
+          <article>
+            <div>
+              <h2>Projects</h2>
+              <p>
+                One page for each project, with its task board, milestones, files, links and logs.
+              </p>
+            </div>
+            <div class="screen crop">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-project-dark.webp" />
+              <img
+                data-shot="project"
+                src="shots/handheld-project-light.webp"
+                width="540"
+                height="1129"
+                loading="lazy"
+                alt="A project page with its milestones drawn from start to goal"
+              />
+            </picture>
+            </div>
+          </article>
+          <article>
+            <div>
+              <h2>Logs</h2>
+              <p>
+                Notes and diaries. Type them, or write by hand with a pen or a finger. On Android the
+                app can turn handwriting into text.
+              </p>
+            </div>
+            <div class="screen crop">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-logs-dark.webp" />
+              <img
+                data-shot="logs"
+                src="shots/handheld-logs-light.webp"
+                width="540"
+                height="1129"
+                loading="lazy"
+                alt="The Logs screen with two diaries and five notes"
+              />
+            </picture>
             </div>
           </article>
         </div>
       </section>
 
-      <section class="download" id="download" data-stop data-dim="0.9" data-sun="0">
+      <section class="looks" id="looks">
         <div class="wrap">
-          <h2 data-letters>Start your line</h2>
-          <p class="run" id="run">Everything is included, free. Pick your device and the download starts.</p>
+          <div class="looks-top">
+            <div>
+              <h2>Five looks</h2>
+              <p>You start with Handheld. Pick another and this page changes with it.</p>
+            </div>
+            <fieldset class="look-pick" id="look-pick">
+              <legend class="sr">Look</legend>
+            <label>
+              <input type="radio" name="look" value="handheld" checked />
+              <b>Handheld</b><span>Green screen and pixels, like an old pocket console.</span>
+            </label>
+            <label>
+              <input type="radio" name="look" value="line" />
+              <b>The Line</b><span>Your day as stops on a train line. The yellow stop is next.</span>
+            </label>
+            <label>
+              <input type="radio" name="look" value="paper" />
+              <b>Squared Paper</b><span>A school notebook, ticked off in pen.</span>
+            </label>
+            <label>
+              <input type="radio" name="look" value="neon" />
+              <b>Neon</b><span>Bright signs and cut corners. Best in the dark.</span>
+            </label>
+            <label>
+              <input type="radio" name="look" value="minimal" />
+              <b>Minimal</b><span>Plain and rounded.</span>
+            </label>
+            </fieldset>
+          </div>
+          <div class="rig" id="rig">
+            <div class="screen pc">
+              <img data-pair="pc-dark" src="shots/handheld-pc-dark.webp" width="1440" height="900" loading="lazy" alt="Questline on a PC, with the day in the middle and progress beside it" />
+              <img class="over" data-pair="pc-light" src="shots/handheld-pc-light.webp" width="1440" height="900" loading="lazy" alt="" />
+            </div>
+            <div class="screen tablet">
+              <img data-pair="tablet-dark" src="shots/handheld-tablet-dark.webp" width="800" height="1200" loading="lazy" alt="Notes and diaries on a tablet" />
+              <img class="over" data-pair="tablet-light" src="shots/handheld-tablet-light.webp" width="800" height="1200" loading="lazy" alt="" />
+            </div>
+            <div class="screen mobile">
+              <img data-pair="habits-dark" src="shots/handheld-habits-dark.webp" width="540" height="1129" loading="lazy" alt="Habits on a phone" />
+              <img class="over" data-pair="habits-light" src="shots/handheld-habits-light.webp" width="540" height="1129" loading="lazy" alt="" />
+            </div>
+          </div>
+          <label class="wipe"
+            ><span>Dark</span
+            ><input type="range" id="wipe-in" min="0" max="100" value="0" aria-label="Show more of the light version" /><span
+              >Light</span
+            ></label
+          >
+        </div>
+      </section>
+
+      <section class="levels wrap" id="levels">
+        <div class="lev-side">
+          <h2>70 levels</h2>
+          <p>
+            Levels only unlock avatars and frames. You start with 3 avatars and can earn 19 more, plus
+            14 frames. Two habits a day get you to level 70 in about five months.
+          </p>
+          <div class="worn" aria-hidden="true">
+            <img data-worn="avatar" src="looks/avatar-seraph.svg" width="100" height="100" alt="" />
+            <img data-worn="frame" src="looks/frame-flames.svg" width="136" height="136" alt="" />
+          </div>
+          <p class="lev-now">
+            Level <b id="climb-level">70</b> <span id="climb-rank">Legend</span>
+          </p>
+          <p id="look-names">Seraph and Flames</p>
+          <label class="climb-ctl"
+            ><span class="sr">Level</span
+            ><input type="range" id="climb-in" min="1" max="70" value="70"
+          /></label>
+          <p class="small" id="climb-day">Around day 150, at two habits a day</p>
+        </div>
+        <div class="look-sets" id="look-sets">
+          <h3>Avatars <b id="climb-avatars">22</b> of 22</h3>
+          <ul class="look-list avatars">
+            <li>
+              <button type="button" data-look="avatar" data-level="1" aria-pressed="false">
+                <img src="looks/avatar-kira.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Kira</b><span>Start</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="1" aria-pressed="false">
+                <img src="looks/avatar-yuki.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Yuki</b><span>Start</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="1" aria-pressed="false">
+                <img src="looks/avatar-ren.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Ren</b><span>Start</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="2" aria-pressed="false">
+                <img src="looks/avatar-pip.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Pip</b><span>Level 2</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="6" aria-pressed="false">
+                <img src="looks/avatar-sora.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Sora</b><span>Level 6</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="11" aria-pressed="false">
+                <img src="looks/avatar-bolt.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Bolt</b><span>Level 11</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="15" aria-pressed="false">
+                <img src="looks/avatar-mika.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Mika</b><span>Level 15</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="17" aria-pressed="false">
+                <img src="looks/avatar-kit.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Kit</b><span>Level 17</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="21" aria-pressed="false">
+                <img src="looks/avatar-jin.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Jin</b><span>Level 21</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="25" aria-pressed="false">
+                <img src="looks/avatar-cosmo.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Cosmo</b><span>Level 25</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="28" aria-pressed="false">
+                <img src="looks/avatar-boo.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Boo</b><span>Level 28</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="32" aria-pressed="false">
+                <img src="looks/avatar-onyx.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Onyx</b><span>Level 32</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="36" aria-pressed="false">
+                <img src="looks/avatar-drake.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Drake</b><span>Level 36</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="40" aria-pressed="false">
+                <img src="looks/avatar-valor.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Valor</b><span>Level 40</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="42" data-moves aria-pressed="false">
+                <img src="looks/avatar-ember.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Ember</b><span>Level 42</span><span class="sr">, animated</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="47" data-moves aria-pressed="false">
+                <img src="looks/avatar-nova.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Nova</b><span>Level 47</span><span class="sr">, animated</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="51" data-moves aria-pressed="false">
+                <img src="looks/avatar-tide.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Tide</b><span>Level 51</span><span class="sr">, animated</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="55" data-moves aria-pressed="false">
+                <img src="looks/avatar-glitch.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Glitch</b><span>Level 55</span><span class="sr">, animated</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="57" data-moves aria-pressed="false">
+                <img src="looks/avatar-luna.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Luna</b><span>Level 57</span><span class="sr">, animated</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="62" data-moves aria-pressed="false">
+                <img src="looks/avatar-kage.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Kage</b><span>Level 62</span><span class="sr">, animated</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="66" data-moves aria-pressed="false">
+                <img src="looks/avatar-ronin.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Ronin</b><span>Level 66</span><span class="sr">, animated</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="avatar" data-level="70" data-moves aria-pressed="false">
+                <img src="looks/avatar-seraph.svg" width="100" height="100" loading="lazy" alt="" />
+                <b>Seraph</b><span>Level 70</span><span class="sr">, animated</span>
+              </button>
+            </li>
+          </ul>
+          <h3>Frames <b id="climb-frames">14</b> of 14</h3>
+          <ul class="look-list frames">
+            <li>
+              <button type="button" data-look="frame" data-level="4" aria-pressed="false">
+                <img src="looks/frame-circuit.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Circuit</b><span>Level 4</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="frame" data-level="8" aria-pressed="false">
+                <img src="looks/frame-laurel.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Laurel</b><span>Level 8</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="frame" data-level="13" aria-pressed="false">
+                <img src="looks/frame-thorns.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Thorns</b><span>Level 13</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="frame" data-level="19" aria-pressed="false">
+                <img src="looks/frame-stardust.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Stardust</b><span>Level 19</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="frame" data-level="23" aria-pressed="false">
+                <img src="looks/frame-runes.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Runes</b><span>Level 23</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="frame" data-level="30" aria-pressed="false">
+                <img src="looks/frame-crystal.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Crystal</b><span>Level 30</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="frame" data-level="34" aria-pressed="false">
+                <img src="looks/frame-crown.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Crown</b><span>Level 34</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="frame" data-level="38" aria-pressed="false">
+                <img src="looks/frame-wings.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Wings</b><span>Level 38</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="frame" data-level="45" data-moves aria-pressed="false">
+                <img src="looks/frame-orbit.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Orbit</b><span>Level 45</span><span class="sr">, animated</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="frame" data-level="49" data-moves aria-pressed="false">
+                <img src="looks/frame-aurora.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Aurora</b><span>Level 49</span><span class="sr">, animated</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="frame" data-level="53" data-moves aria-pressed="false">
+                <img src="looks/frame-blossom.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Blossom</b><span>Level 53</span><span class="sr">, animated</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="frame" data-level="59" data-moves aria-pressed="false">
+                <img src="looks/frame-voltage.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Voltage</b><span>Level 59</span><span class="sr">, animated</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="frame" data-level="64" data-moves aria-pressed="false">
+                <img src="looks/frame-pulse.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Pulse</b><span>Level 64</span><span class="sr">, animated</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-look="frame" data-level="68" data-moves aria-pressed="false">
+                <img src="looks/frame-flames.svg" width="136" height="136" loading="lazy" alt="" />
+                <b>Flames</b><span>Level 68</span><span class="sr">, animated</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cost wrap" id="pricing">
+        <h2>It costs nothing</h2>
+        <div>
+          <p class="lead">
+            Questline is free on Windows and Android. There is no paid version. If you like it, you can <a href="#tip">leave a tip</a>.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>Offline</dt>
+              <dd>Everything is stored on your device, so it works without internet.</dd>
+            </div>
+            <div>
+              <dt>Account</dt>
+              <dd>None. You make a profile on your device. No email address.</dd>
+            </div>
+            <div>
+              <dt>Sync</dt>
+              <dd>
+                Over your own Wi-Fi, or through your own Google Drive, Supabase or Firebase. Both ways
+                are encrypted.
+              </dd>
+            </div>
+            <div>
+              <dt>Backups</dt>
+              <dd>Save a backup file and restore it on this device or another one.</dd>
+            </div>
+            <div>
+              <dt>AI assistants</dt>
+              <dd>
+                On Windows you can connect one, such as Claude, to your tasks and notes. It is off until
+                you turn it on.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="download" id="download">
+        <div class="wrap">
+          <h2>Download</h2>
           <!-- When the Google Play version is out, both links marked data-os="android" (here and at
                the top) change to it, along with the Android steps below and the README. -->
           <div class="gates" id="gates">
-            <a
-              class="gate cyan"
-              data-os="windows"
-              href="https://github.com/Debajyoti111/Questline/releases/latest/download/Questline-Setup.exe"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 5.5l7-1V11H3zM12 4.2L21 3v8h-9zM3 13h7v6.5l-7-1zM12 13h9v8l-9-1.2z" />
-              </svg>
-              <span class="gate-name">Windows</span>
-              <span class="gate-need">Windows 10 or 11, 64-bit</span>
-              <span class="gate-go">Download for Windows</span>
+            <a class="gate" data-os="windows" href="https://github.com/Debajyoti111/Questline/releases/latest/download/Questline-Setup.exe">
+              <b>Windows</b>
+              <span>Windows 10 or 11, 64-bit</span>
               <span class="gate-size" data-size="Questline-Setup.exe"></span>
-              <span class="gate-note">Everything included, free</span>
             </a>
-            <a
-              class="gate pink"
-              data-os="android"
-              href="https://github.com/Debajyoti111/Questline/releases/latest/download/Questline.apk"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 2h10v20H7zM9 5h6v12H9zM11 18.5h2v1.5h-2z" fill-rule="evenodd" />
-              </svg>
-              <span class="gate-name">Android</span>
-              <span class="gate-need">Phones and tablets, Android 10 or newer</span>
-              <span class="gate-go">Download for Android</span>
+            <a class="gate" data-os="android" href="https://github.com/Debajyoti111/Questline/releases/latest/download/Questline.apk">
+              <b>Android</b>
+              <span>Phones and tablets, Android 10 or newer</span>
               <span class="gate-size" data-size="Questline.apk"></span>
-              <span class="gate-note">Everything included, free</span>
             </a>
           </div>
-          <ul class="know">
-            <li>
-              <h3>Expect a warning</h3>
-              <p>
-                These apps come from this website, not from a store, so your device does not know them.
-                Windows may say that it protected your PC, with an unknown publisher. Android asks
-                before it installs an unknown app, and may want to scan it.
-                <a href="#install">See what to do</a>.
-              </p>
-            </li>
-            <li>
-              <h3>It is the full app, free</h3>
-              <p>
-                Every feature is included on Windows and Android. There is nothing to pay and no sign-up.
-              </p>
-            </li>
-            <li>
-              <h3>Prefer a store?</h3>
-              <p>Store versions are planned, with the same features.</p>
-              <p class="stores">
-                <span>Google Play <b>Coming</b></span> <span>Microsoft Store <b>Coming</b></span>
-              </p>
-            </li>
-          </ul>
-          <p class="fine">
-            There is no iPhone, iPad or Mac version yet.
-            <a href="https://github.com/Debajyoti111/Questline/releases/latest"
-              >What is new in this version</a
-            >
+          <div class="know">
+            <p>
+              <b>Your device will warn you.</b> The apps come from this website, not from a store, so
+              Windows and Android don't know them yet. <a href="#install">What to press</a>.
+            </p>
+            <p>
+              <b>Google Play and Microsoft Store:</b> coming, with the same features. There is no
+              iPhone, iPad or Mac version yet.
+            </p>
+            <p>
+              <a href="https://github.com/Debajyoti111/Questline/releases/latest"
+                >What is new in this version</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap split" id="install">
+        <h2>Installing it</h2>
+        <div class="steps" id="steps">
+          <div data-steps="windows">
+            <h3>Windows</h3>
+            <ol>
+              <li><span>Open Questline-Setup.exe.</span></li>
+              <li><span>If Windows says it protected your PC, choose <b>More info</b>, then
+                <b>Run anyway</b>. The beta is not code-signed yet.</span></li>
+              <li><span>Follow the installer. It needs no admin rights.</span></li>
+              <li><span>Open Questline from the Start menu.</span></li>
+            </ol>
+          </div>
+          <div data-steps="android">
+            <h3>Android</h3>
+            <ol>
+              <li><span>Open Questline.apk on your phone or tablet.</span></li>
+              <li><span>If asked, allow your browser or Files app to install unknown apps.</span></li>
+              <li><span>Tap <b>Install</b>. If Play Protect warns you, open <b>More details</b> and choose
+                <b>Install anyway</b>.</span></li>
+              <li><span>Allow notifications and alarms, so reminders can ring.</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap split" id="your-data">
+        <h2>Your data, and what I can't do for you</h2>
+        <div class="prose">
+          <p>
+            <b>I can't see your data.</b> There is no Questline server. What you write is stored on
+            your device, and I keep no copy.
+          </p>
+          <p>
+            <b>It leaves your device only when you send it:</b> to your own Google Drive, Supabase or
+            Firebase, to another device over Wi-Fi, into a backup or export, or to an AI assistant you
+            connect.
+          </p>
+          <p>
+            <b>I can't get it back for you.</b> Make backups. As far as the law allows, AzuBlazeStudios
+            is not responsible for data that is lost, leaked or opened by someone else.
+            <a href="terms.html#data">Read the terms</a>.
           </p>
         </div>
       </section>
 
-      <div class="ground">
-        <section class="wrap" id="install">
-          <h2>After the download</h2>
-          <div class="steps">
-            <div data-steps="windows">
-              <h3>On Windows</h3>
-              <ol class="line plain">
-                <li>Open Questline-Setup.exe.</li>
-                <li>
-                  If Windows says it protected your PC, choose <b>More info</b>, then
-                  <b>Run anyway</b>. The beta is not code-signed yet.
-                </li>
-                <li>Follow the installer. It needs no admin rights.</li>
-                <li>Open Questline from the Start menu.</li>
-              </ol>
-            </div>
-            <div data-steps="android">
-              <h3>On Android</h3>
-              <ol class="line plain pink">
-                <li>Open Questline.apk on your phone or tablet.</li>
-                <li>If asked, allow your browser or Files app to install unknown apps.</li>
-                <li>
-                  Tap <b>Install</b>. If Play Protect warns you, open <b>More details</b> and choose
-                  <b>Install anyway</b>.
-                </li>
-                <li>Allow notifications and alarms, so reminders can ring.</li>
-              </ol>
-            </div>
+      <section class="wrap split" id="faq">
+        <h2>Questions</h2>
+        <div>
+          <details>
+            <summary>Is it free?</summary>
+            <p>
+              Yes, and there are no ads. If you already have Questline, you
+              keep it free. <a href="terms.html#free">Read the promise</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Why does my device warn me?</summary>
+            <p>
+              The download comes straight from GitHub, not from a store, and the Windows installer has
+              no paid certificate yet, so your device cannot tell who made it. Download Questline only
+              from this website or its GitHub page. If Windows blocks the installer and there is no
+              <b>Run anyway</b>, Smart App Control is on. Leave it on, and wait for the Microsoft Store
+              version.
+            </p>
+          </details>
+          <details>
+            <summary>How do I update?</summary>
+            <p>
+              Make a backup in the app, download the newest version here and install it over the old
+              one. Your data stays.
+            </p>
+          </details>
+          <details>
+            <summary>Do I lose XP when I miss a day?</summary>
+            <p>
+              No. If you un-tick something, you give back only the XP it gave you.
+            </p>
+          </details>
+          <details>
+            <summary>I found a bug. Where do I report it?</summary>
+            <p>
+              On <a href="https://github.com/Debajyoti111/Questline/issues">GitHub</a>. Say which
+              version you have and what happened. Reports are public, so leave personal data out.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="wrap split" id="tip">
+        <h2>Buy me a coffee</h2>
+        <div class="tip">
+          <div class="prose">
+            <p>
+              Questline is free, but my AI eats tokens. If you enjoy the app, please consider feeding
+              it. Any amount works, in Indian rupees. Cards from outside India may not work.
+            </p>
+            <p>
+              A tip is a thank-you to AzuBlazeStudios, a one-person studio for apps and games. It does
+              not unlock anything in an app.
+            </p>
+            <p class="small">
+              Tips go through BuyATreat, and Razorpay takes the payment. The tip box loads from them
+              only when you open it. <a href="privacy.html#website">What that shares</a>.
+            </p>
           </div>
-        </section>
-
-        <section class="wrap disclaimer" id="your-data">
-          <h2>Disclaimer: your data is in your hands</h2>
-          <ul class="know">
-            <li>
-              <h3>We never have it</h3>
-              <p>
-                Questline has no server. What you write in the app is stored on your device. We never
-                receive it, we cannot see it, and we keep no copy.
-              </p>
-            </li>
-            <li>
-              <h3>You choose where it goes</h3>
-              <p>
-                It leaves your device only when you send it: to your own Google Drive, Supabase or
-                Firebase, to another device over Wi-Fi, into a backup or export, or to an AI assistant
-                you connect. That is completely up to you.
-              </p>
-            </li>
-            <li>
-              <h3>Keeping it safe is up to you</h3>
-              <p>
-                Make backups, because we cannot get your data back for you. As far as the law allows, we
-                are not responsible for data that is lost, leaked or opened by someone else.
-                <a href="terms.html#data">Read the terms</a>.
-              </p>
-            </li>
-          </ul>
-        </section>
-
-        <section class="wrap faq" id="faq">
-          <h2>Questions</h2>
-          <div>
-            <details>
-              <summary>Is it free?</summary>
-              <p>
-                Yes, all of it. Every feature is free, with no ads. If you already have Questline, you
-                keep it free. <a href="terms.html#free">Read the promise</a>.
-                <a href="#pricing">See what you get</a>.
-              </p>
-            </details>
-            <details>
-              <summary>Where is my data?</summary>
-              <p>
-                On your device, and never with us. It leaves only if you send it somewhere, such as by
-                turning on sync. With Google Drive sync, the copy in your Drive is encrypted.
-                <a href="#your-data">Read the disclaimer</a>.
-              </p>
-            </details>
-            <details>
-              <summary>Why does my device warn me?</summary>
-              <p>
-                The download comes straight from GitHub, not from a store, and the Windows installer has
-                no paid certificate yet, so your device cannot tell who made it. Download Questline only
-                from this website or its GitHub page. If Windows blocks the installer and there is no
-                <b>Run anyway</b>, Smart App Control is on. Leave it on, and wait for the Microsoft Store
-                version.
-              </p>
-            </details>
-            <details>
-              <summary>How can I support Questline?</summary>
-              <p>
-                Tell a friend, <a href="https://github.com/Debajyoti111/Questline/issues">report a bug</a>,
-                or <a href="#tip">leave a tip</a>. A tip is only a thank-you, because everybody already has
-                everything.
-              </p>
-            </details>
-            <details>
-              <summary>How do I update?</summary>
-              <p>
-                Download the newest version here and install it over the old one. Your data stays.
-                Make a backup first, as you should with any beta.
-              </p>
-            </details>
-            <details>
-              <summary>Do I lose XP when I miss a day?</summary>
-              <p>
-                No. A missed day never costs XP. If you un-tick something, you give back only the XP
-                it gave you.
-              </p>
-            </details>
+          <div class="tip-box" id="tip-box">
+            <!-- Without scripts this link opens the tip page itself. -->
+            <a
+              class="btn"
+              id="tip-open"
+              href="https://buyatreat.com/@azublazestudios"
+              target="_blank"
+              rel="noopener"
+              >Leave a tip</a
+            >
           </div>
-        </section>
-
-        <section class="wrap" id="tip">
-          <div class="tip">
-            <div>
-              <h2>Buy me a coffee</h2>
-              <p>
-                Questline is free, but my AI eats tokens. If you enjoy the app, please consider feeding
-                it. Any amount works, in Indian rupees. Cards from outside India may not work.
-              </p>
-              <p>
-                A tip is a thank-you to AzuBlazeStudios, a one-person studio for apps and games. It does
-                not unlock anything in an app.
-              </p>
-              <p class="tip-small">
-                Tips go through BuyATreat, and Razorpay takes the payment. The tip box loads from them
-                only when you open it. <a href="privacy.html#website">What that shares</a>.
-              </p>
-            </div>
-            <div class="tip-box" id="tip-box">
-              <svg viewBox="24 0 124 160" aria-hidden="true">
-                <g class="steam">
-                  <path d="M54 50q-10-12 0-22t0-20" />
-                  <path d="M78 50q-10-12 0-22t0-20" />
-                  <path d="M102 50q-10-12 0-22t0-20" />
-                </g>
-                <path class="mug-handle" d="M118 78h16l10 10v18l-10 10h-16" />
-                <path class="mug" d="M34 62h88v64l-16 16H50l-16-16z" />
-                <path class="mug-fill" d="M42 82h72v40l-12 12H54l-12-12z" />
-                <path class="mug-mark" d="M78 94l12 13-12 13-12-13z" />
-              </svg>
-              <!-- Without scripts this link opens the tip page itself. -->
-              <a
-                class="btn"
-                id="tip-open"
-                href="https://buyatreat.com/@azublazestudios"
-                target="_blank"
-                rel="noopener"
-                >Leave a tip</a
-              >
-            </div>
-          </div>
-        </section>
-
-        <footer class="wrap foot">
-          <p class="wordmark" data-letters>QUESTLINE</p>
-          <p>
-            <a href="https://github.com/Debajyoti111/Questline/issues">Report a bug</a>
-            <a href="#pricing">What you get</a>
-            <a href="#levels">Levels and avatars</a>
-            <a href="#tip">Buy me a coffee</a>
-            <a href="privacy.html">Privacy policy</a>
-            <a href="terms.html">Terms of service</a>
-          </p>
-        </footer>
-      </div>
+        </div>
+      </section>
     </main>
 
-    <div class="reward" id="reward" role="status" aria-live="polite"></div>
+    <footer class="foot">
+      <div class="wrap">
+        <p>Made by AzuBlazeStudios</p>
+        <nav aria-label="Site">
+          <a href="https://github.com/Debajyoti111/Questline/issues">Report a bug</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>
