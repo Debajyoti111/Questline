@@ -342,7 +342,9 @@ function planeMesh() {
 
 /** Returns null where WebGL2 is missing; the page then keeps its plain ground. */
 export function createWorld(canvas) {
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
+  // Every pixel is painted solid, but the canvas must not say so: Chromium leaves a black strip
+  // along the bottom of an opaque one when the page has a sticky box over it.
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true });
   if (!gl) return null;
 
   const program = (v, f, names) => {

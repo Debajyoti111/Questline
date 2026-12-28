@@ -576,7 +576,7 @@ export function board({ $, fx, INK, motion, award, world, now }) {
         f.vy *= k;
         f.x += f.vx * dt;
         f.y += f.vy * dt;
-        f.r += f.vx * 0.22 * dt;
+        f.r += f.vx * 0.09 * dt;
         place(f);
         const c = middle(f.card);
         const half = { x: f.card.offsetWidth / 2, y: f.card.offsetHeight / 2 };
@@ -585,6 +585,7 @@ export function board({ $, fx, INK, motion, award, world, now }) {
           const over = c[axis] < lo ? lo - c[axis] : c[axis] > hi ? hi - c[axis] : 0;
           if (!over || Math.sign(f[v]) === Math.sign(over)) return;
           f[axis] += over;
+          f.hit = true;
           f[v] *= -0.72;
           fx.burst(
             axis === 'x' ? c.x - Math.sign(over) * half.x : c.x,
@@ -598,7 +599,7 @@ export function board({ $, fx, INK, motion, award, world, now }) {
         lightUp(at);
         const speed = Math.hypot(f.vx, f.vy);
         // Done pulls a card in while it still has speed; the others wait until it slows down.
-        if (speed < 170 || f.age > 2.4 || (at === 2 && f.age > 0.12 && speed < 1500)) {
+        if (speed < 170 || f.age > 2.4 || (at === 2 && f.age > 0.12 && (f.hit || speed < 1500))) {
           flying.delete(f);
           lightUp(-1);
           drop(f.card, at, f.vx, f.vy);

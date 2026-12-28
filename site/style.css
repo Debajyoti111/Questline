@@ -372,15 +372,11 @@ dt {
   border-bottom: var(--thick) solid var(--text);
   background: var(--bg);
 }
-/* On the home page it stays in sight. Fixed, not sticky: Chromium leaves a black strip along the
-   bottom of a canvas that lies behind a sticky box. */
+/* On the home page it stays in sight. */
 #world ~ .top {
-  position: fixed;
+  position: sticky;
   z-index: 10;
-  inset: 0 0 auto;
-}
-#world ~ main {
-  padding-top: 66px;
+  top: 0;
 }
 .brand {
   display: flex;
@@ -1503,8 +1499,8 @@ input[type='range']::-moz-range-thumb {
   position: absolute;
   display: grid;
   justify-items: center;
-  width: 130px;
-  margin-left: -65px;
+  width: 96px;
+  margin-left: -48px;
   text-align: center;
   font-weight: 600;
 }
