@@ -16,8 +16,8 @@ Windows 10 or 11 (64-bit), or a phone or tablet with Android 10 or newer.
   <img src="site/shots/pc-dark.webp" alt="The Today screen on a PC: a timeline of tasks and habits, a progress ring and an activity history" width="820">
 </p>
 <p align="center">
-  <img src="site/shots/phone.webp" alt="The Habits screen on a phone, with the last seven days of each habit" height="400">
-  <img src="site/shots/tablet.webp" alt="A project on a tablet, with its milestones along a road" height="400">
+  <img src="site/shots/phone-dark.webp" alt="The Habits screen on a phone, with the last seven days of each habit" height="400">
+  <img src="site/shots/tablet-dark.webp" alt="A project on a tablet, with its milestones along a road" height="400">
   <img src=".github/readme/diary.png" alt="A diary page on a phone" height="400">
 </p>
 <p align="center"><sub>The screenshots show sample data.</sub></p>
