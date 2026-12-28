@@ -854,7 +854,7 @@ export function devices({ $, motion, pointer, clamp, fx }) {
   const run = document.querySelector('.dev-scroll');
   const all = [...document.querySelectorAll('.dev')];
   const slide = $('wipe-in');
-  const wipe = $('wipe');
+  const rig = $('rig');
   const from = [
     { x: 0, y: -90, z: -2600, rx: 75, ry: 200, rz: 30 },
     { x: -150, y: 60, z: 1000, rx: -40, ry: -320, rz: -70 },
@@ -863,7 +863,8 @@ export function devices({ $, motion, pointer, clamp, fx }) {
   const depth = [0, 70, 120];
   let locked = false;
   const tilt = { x: 0, y: 0 };
-  const paint = () => wipe.style.setProperty('--wipe', `${String(100 - Number(slide.value))}%`);
+  // Set on the whole group, so the PC, tablet and phone all change together.
+  const paint = () => rig.style.setProperty('--wipe', `${String(100 - Number(slide.value))}%`);
   slide.addEventListener('input', () => {
     paint();
   });
