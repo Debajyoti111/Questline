@@ -1255,7 +1255,7 @@ export function gates({ $, fx, INK, motion, world, now, view }) {
         fx.burst(c.x, c.y, {
           n: 80,
           power: 1100,
-                  });
+        });
         world()?.shock(0, -0.4, now(), 1.7);
         view.warp = 1;
       }
