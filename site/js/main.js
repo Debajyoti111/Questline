@@ -427,7 +427,7 @@ $('tip-open').addEventListener('click', (e) => {
   frame.focus();
 });
 
-wearLook(root.dataset.look ?? 'handheld');
+wearLook(root.dataset.look ?? 'neon');
 apply();
 showXp();
 Object.assign(view, wanted());

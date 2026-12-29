@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-look="neon">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -24,8 +24,8 @@
       content="https://questline.azublazestudios.com/shots/share.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#d5dea6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17271c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eff1f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://questline.azublazestudios.com/" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <script src="js/look.js"></script>
@@ -108,10 +108,10 @@
           </ul>
           <p class="demo-foot" id="say" role="status">Go on, tick one.</p>
           <div class="swatches" id="swatches" role="group" aria-label="Look of this page">
+            <button type="button" data-wear="neon" aria-label="Neon" title="Neon"></button>
             <button type="button" data-wear="handheld" aria-label="Handheld" title="Handheld"></button>
             <button type="button" data-wear="line" aria-label="The Line" title="The Line"></button>
             <button type="button" data-wear="paper" aria-label="Squared Paper" title="Squared Paper"></button>
-            <button type="button" data-wear="neon" aria-label="Neon" title="Neon"></button>
             <button type="button" data-wear="minimal" aria-label="Minimal" title="Minimal"></button>
             <a href="#looks">Five looks</a>
           </div>
@@ -289,29 +289,29 @@
           <div class="looks-top">
             <div>
               <h2 data-letters>Five looks</h2>
-              <p>You start with Handheld. Pick another and this page changes with it.</p>
+              <p>You start with Neon. Pick another and this page changes with it.</p>
             </div>
             <fieldset class="look-pick" id="look-pick">
               <legend class="sr">Look</legend>
             <label>
-              <input type="radio" name="look" value="handheld" checked />
-              <b>Handheld</b><span>Green screen and pixels, like an old pocket console.</span>
+              <input type="radio" name="look" value="neon" checked />
+              <b>Neon</b><span>City at night, with flickering signs</span>
+            </label>
+            <label>
+              <input type="radio" name="look" value="handheld" />
+              <b>Handheld</b><span>8-bit 90s console, choppy on purpose</span>
             </label>
             <label>
               <input type="radio" name="look" value="line" />
-              <b>The Line</b><span>Your day as stops on a train line. The yellow stop is next.</span>
+              <b>The Line</b><span>Metro map, glides like a train</span>
             </label>
             <label>
               <input type="radio" name="look" value="paper" />
-              <b>Squared Paper</b><span>A school notebook, ticked off in pen.</span>
-            </label>
-            <label>
-              <input type="radio" name="look" value="neon" />
-              <b>Neon</b><span>Bright signs and cut corners. Best in the dark.</span>
+              <b>Squared Paper</b><span>School notebook, ticked off in pen</span>
             </label>
             <label>
               <input type="radio" name="look" value="minimal" />
-              <b>Minimal</b><span>Plain and rounded.</span>
+              <b>Minimal</b><span>Plain and round, small bounce</span>
             </label>
             </fieldset>
           </div>
@@ -320,16 +320,16 @@
           <div class="dev-stage wrap">
           <div class="rig" id="rig">
             <div class="screen pc">
-              <img data-pair="pc-dark" src="shots/handheld-pc-dark.webp" width="1440" height="900" loading="lazy" alt="Questline on a PC, with the day in the middle and progress beside it" />
-              <img class="over" data-pair="pc-light" src="shots/handheld-pc-light.webp" width="1440" height="900" loading="lazy" alt="" />
+              <img data-pair="pc-dark" src="shots/neon-pc-dark.webp" width="1440" height="900" loading="lazy" alt="Questline on a PC, with the day in the middle and progress beside it" />
+              <img class="over" data-pair="pc-light" src="shots/neon-pc-light.webp" width="1440" height="900" loading="lazy" alt="" />
             </div>
             <div class="screen tablet">
-              <img data-pair="tablet-dark" src="shots/handheld-tablet-dark.webp" width="800" height="1200" loading="lazy" alt="Notes and diaries on a tablet" />
-              <img class="over" data-pair="tablet-light" src="shots/handheld-tablet-light.webp" width="800" height="1200" loading="lazy" alt="" />
+              <img data-pair="tablet-dark" src="shots/neon-tablet-dark.webp" width="800" height="1200" loading="lazy" alt="Notes and diaries on a tablet" />
+              <img class="over" data-pair="tablet-light" src="shots/neon-tablet-light.webp" width="800" height="1200" loading="lazy" alt="" />
             </div>
             <div class="screen mobile">
-              <img data-pair="habits-dark" src="shots/handheld-habits-dark.webp" width="540" height="1129" loading="lazy" alt="Habits on a phone" />
-              <img class="over" data-pair="habits-light" src="shots/handheld-habits-light.webp" width="540" height="1129" loading="lazy" alt="" />
+              <img data-pair="habits-dark" src="shots/neon-habits-dark.webp" width="540" height="1129" loading="lazy" alt="Habits on a phone" />
+              <img class="over" data-pair="habits-light" src="shots/neon-habits-light.webp" width="540" height="1129" loading="lazy" alt="" />
             </div>
           </div>
           <label class="wipe"
@@ -345,8 +345,8 @@
             <figure>
               <div class="screen">
                 <picture>
-                  <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-today-dark.webp" />
-                  <img data-shot="today" src="shots/handheld-today-light.webp" width="540" height="1129" loading="lazy" alt="The Today screen on a phone: a week of dates, then eight tasks and habits with their times" />
+                  <source media="(prefers-color-scheme: dark)" srcset="shots/neon-today-dark.webp" />
+                  <img data-shot="today" src="shots/neon-today-light.webp" width="540" height="1129" loading="lazy" alt="The Today screen on a phone: a week of dates, then eight tasks and habits with their times" />
                 </picture>
               </div>
               <figcaption>Today</figcaption>
@@ -354,8 +354,8 @@
             <figure>
               <div class="screen">
                 <picture>
-                  <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-habits-dark.webp" />
-                  <img data-shot="habits" src="shots/handheld-habits-light.webp" width="540" height="1129" loading="lazy" alt="The Habits screen: four habits, each with seven days ticked or open" />
+                  <source media="(prefers-color-scheme: dark)" srcset="shots/neon-habits-dark.webp" />
+                  <img data-shot="habits" src="shots/neon-habits-light.webp" width="540" height="1129" loading="lazy" alt="The Habits screen: four habits, each with seven days ticked or open" />
                 </picture>
               </div>
               <figcaption>Habits</figcaption>
@@ -363,8 +363,8 @@
             <figure>
               <div class="screen">
                 <picture>
-                  <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-project-dark.webp" />
-                  <img data-shot="project" src="shots/handheld-project-light.webp" width="540" height="1129" loading="lazy" alt="A project page with its milestones drawn from start to goal" />
+                  <source media="(prefers-color-scheme: dark)" srcset="shots/neon-project-dark.webp" />
+                  <img data-shot="project" src="shots/neon-project-light.webp" width="540" height="1129" loading="lazy" alt="A project page with its milestones drawn from start to goal" />
                 </picture>
               </div>
               <figcaption>A project</figcaption>
@@ -372,8 +372,8 @@
             <figure>
               <div class="screen">
                 <picture>
-                  <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-logs-dark.webp" />
-                  <img data-shot="logs" src="shots/handheld-logs-light.webp" width="540" height="1129" loading="lazy" alt="The Logs screen with two diaries and five notes" />
+                  <source media="(prefers-color-scheme: dark)" srcset="shots/neon-logs-dark.webp" />
+                  <img data-shot="logs" src="shots/neon-logs-light.webp" width="540" height="1129" loading="lazy" alt="The Logs screen with two diaries and five notes" />
                 </picture>
               </div>
               <figcaption>Logs</figcaption>

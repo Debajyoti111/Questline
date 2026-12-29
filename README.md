@@ -11,12 +11,12 @@
 Windows 10 or 11 (64-bit), or a phone or tablet with Android 10 or newer.
 
 <p align="center">
-  <img src="site/shots/handheld-pc-light.webp" alt="The Today screen on a PC: tasks and habits in order, with the level and the last 14 weeks beside them" width="820">
+  <img src="site/shots/neon-pc-dark.webp" alt="The Today screen on a PC: tasks and habits in order, with the level and the last 14 weeks beside them" width="820">
 </p>
 <p align="center">
   <img src="site/shots/line-today-dark.webp" alt="The Today screen on a phone in the look called The Line" height="400">
   <img src="site/shots/paper-habits-light.webp" alt="The Habits screen on a phone in the look called Squared Paper" height="400">
-  <img src="site/shots/neon-project-dark.webp" alt="A project on a phone in the look called Neon" height="400">
+  <img src="site/shots/handheld-project-light.webp" alt="A project on a phone in the look called Handheld" height="400">
 </p>
 <p align="center"><sub>The screenshots show sample data.</sub></p>
 
@@ -27,7 +27,7 @@ Windows 10 or 11 (64-bit), or a phone or tablet with Android 10 or newer.
 - **Projects.** One page for each, with its board, milestones, files, links and logs.
 - **Logs.** Notes and diaries, typed or handwritten with a pen or a finger. On Android, Questline can turn handwriting into text.
 - **Levels.** There are 70. They unlock avatars and frames, nothing else.
-- **Five looks.** Handheld, The Line, Squared Paper, Neon and Minimal, each in light and dark, on phones, tablets and PCs.
+- **Five looks.** Neon, Handheld, The Line, Squared Paper and Minimal, each in light and dark, on phones, tablets and PCs.
 
 ## Your data
 
