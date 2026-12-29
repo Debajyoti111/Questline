@@ -227,6 +227,7 @@
 }
 html {
   scroll-padding-top: 88px;
+  overflow-x: clip; /* The page shakes for a moment at a level-up. */
   -webkit-text-size-adjust: 100%;
 }
 body {
@@ -372,11 +373,17 @@ dt {
   border-bottom: var(--thick) solid var(--text);
   background: var(--bg);
 }
-/* On the home page it stays in sight. */
+/* On the home page it stays in sight. Not quite solid, because behind a solid bar Chromium leaves
+   out part of the landscape, and takes that part from the bottom edge. */
 #world ~ .top {
-  position: sticky;
+  opacity: 0.999;
+  position: fixed;
   z-index: 10;
-  top: 0;
+  inset: 0 0 auto;
+}
+#world ~ main {
+  padding-top: calc(64px + var(--thick) + env(safe-area-inset-top));
+  overflow-x: clip;
 }
 .brand {
   display: flex;
@@ -411,14 +418,15 @@ dt {
   gap: 10px;
   min-height: 48px;
 }
+/* Two bars while things move, a triangle to start them again. */
 .motion i {
   width: 18px;
-  height: 18px;
-  border: 3px solid var(--text);
-  border-radius: calc(var(--round) / 1.6);
+  height: 20px;
+  background: var(--text);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .motion[aria-pressed='true'] i {
-  background: var(--now);
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
 }
 .hud {
   position: relative;
@@ -600,6 +608,12 @@ dt {
 }
 .hero .lead {
   margin-top: 24px;
+}
+/* These hills come up as dark as the letters. */
+:root:is(:not([data-look]), [data-look='handheld']) .hero h1 {
+  width: fit-content;
+  padding: 6px 14px 0;
+  background: var(--bg);
 }
 .actions {
   display: flex;
@@ -882,7 +896,7 @@ dt {
   font: var(--title-weight) 1.8em/1 var(--display);
 }
 .live .day {
-  height: 520vh;
+  height: 400vh;
   padding: 0;
 }
 .live .day-stage {
@@ -928,6 +942,13 @@ dt {
   font-size: clamp(17px, 1.6vw, 22px);
   opacity: 0;
   will-change: transform, opacity;
+}
+/* While a level-up plays, the day steps back so that nothing lies on top of anything else. */
+.day-stage :is(.clock, .flight) {
+  transition: opacity 0.25s;
+}
+.live .day-stage.hush :is(.clock, .flight) {
+  opacity: 0.08 !important;
 }
 .live .flight li.lit {
   background: var(--accent);
@@ -1072,6 +1093,24 @@ dt {
   stroke: var(--rule);
   stroke-width: 8;
   vector-effect: non-scaling-stroke;
+}
+/* The same way in each look's hand: square steps, a tram line, a scrawl, or a sharp bolt. */
+:root:is(:not([data-look]), [data-look='handheld']) .road path {
+  d: path('M0 90H200V60H400V90H560V30H760V60H960V30H1200');
+}
+:root[data-look='line'] .road path {
+  d: path('M0 90H230L300 30H560L630 90H860L930 40H1200');
+  stroke-width: 12;
+}
+:root[data-look='paper'] .road path {
+  d: path(
+    'M0 70C90 20 150 110 240 74S300 20 350 58 280 112 262 70 420 20 540 40 700 104 800 78 850 30 890 60 830 108 812 74 1000 20 1200 44'
+  );
+  stroke-width: 4;
+}
+:root[data-look='neon'] .road path {
+  d: path('M0 80L180 80L230 30L300 96L350 60L620 60L680 20L740 100L790 50L1200 50');
+  stroke-width: 5;
 }
 .road #road-lit {
   stroke: var(--accent);
@@ -1271,6 +1310,9 @@ dt {
 .c1 {
   --ink: var(--accent);
 }
+:root[data-look='minimal'] .c2 {
+  display: none; /* This look has one colour for both. */
+}
 .c2 {
   --ink: var(--now);
 }
@@ -1376,6 +1418,8 @@ dt {
   }
 }
 .wipe {
+  position: relative;
+  z-index: 2; /* The screens fly in past it. */
   display: flex;
   align-items: center;
   gap: 16px;
@@ -1570,6 +1614,20 @@ input[type='range']::-moz-range-thumb {
 }
 :root:not(.js) .climb {
   display: none;
+}
+@media (max-width: 560px) {
+  .climber {
+    width: 58px;
+  }
+  .camps b {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 30px;
+    font-size: 24px;
+  }
+  .camps li {
+    margin-top: 10px;
+  }
 }
 .lev-side h2 + p {
   margin-top: 14px;

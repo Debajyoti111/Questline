@@ -109,8 +109,14 @@ function celebrate(badge, title) {
     box.append(p);
   }
   $('reward').replaceChildren(box);
+  // The big clock and the cards of "Your day" stand in the same place.
+  const stage = document.querySelector('.day-stage');
+  stage.classList.add('hush');
   clearTimeout(rewardTimer);
-  rewardTimer = setTimeout(() => $('reward').replaceChildren(), 2400);
+  rewardTimer = setTimeout(() => {
+    $('reward').replaceChildren();
+    stage.classList.remove('hush');
+  }, 2400);
   view.warp = 1;
   fx.party();
   world?.shock(0, -0.3, clock, 1.6);

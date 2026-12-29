@@ -296,6 +296,97 @@ export function habits({ $, fx, INK, motion, award, world, now, clamp }) {
     }
     return d;
   }
+  /** A box as three outlines: the front, the side and the top. */
+  const wire = (x, y, a, s, e, high) => {
+    ctx.beginPath();
+    ctx.rect(x, y - high, a, high);
+    ctx.moveTo(x, y - high);
+    ctx.lineTo(x + s, y - e - high);
+    ctx.lineTo(x + a + s, y - e - high);
+    ctx.lineTo(x + a + s, y - e);
+    ctx.lineTo(x + a, y);
+    ctx.moveTo(x + a, y - high);
+    ctx.lineTo(x + a + s, y - e - high);
+  };
+  /** One day in the hand of each look; Handheld keeps the plain solid block. */
+  const HAND = {
+    // A house by the line, with more lit windows the more was done.
+    line(x, y, a, s, e, high, lum) {
+      ctx.fillStyle = shade(lum * 0.8, 0.6);
+      ctx.beginPath();
+      ctx.moveTo(x + a, y);
+      ctx.lineTo(x + a + s, y - e);
+      ctx.lineTo(x + a + s, y - e - high);
+      ctx.lineTo(x + s, y - e - high);
+      ctx.lineTo(x, y - high);
+      ctx.lineTo(x + a, y - high);
+      ctx.fill();
+      ctx.fillStyle = shade(lum * 0.8, 0.95);
+      ctx.fillRect(x, y - high, a, high);
+      ctx.fillStyle = INK.now;
+      const pane = a * 0.2;
+      for (let n = 0; (n + 1) * pane * 2 < high; n++) {
+        ctx.fillRect(x + a * 0.2, y - high + pane + n * pane * 2, pane, pane);
+        ctx.fillRect(x + a * 0.6, y - high + pane + n * pane * 2, pane, pane);
+      }
+    },
+    // Drawn in pen, and shaded with the side of the pencil.
+    paper(x, y, a, s, e, high, lum) {
+      ctx.fillStyle = tones.ground;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x, y - high);
+      ctx.lineTo(x + s, y - e - high);
+      ctx.lineTo(x + a + s, y - e - high);
+      ctx.lineTo(x + a + s, y - e);
+      ctx.lineTo(x + a, y);
+      ctx.fill();
+      ctx.strokeStyle = shade(0.35 + lum * 0.65, 1);
+      ctx.lineWidth = 1.3;
+      wire(x, y, a, s, e, high);
+      ctx.stroke();
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      for (let n = 4; n < high; n += 4) {
+        ctx.moveTo(x + 1, y - n + 2);
+        ctx.lineTo(x + a - 1, y - Math.min(high, n + 3));
+      }
+      ctx.stroke();
+    },
+    // A dark block with its edges lit.
+    neon(x, y, a, s, e, high, lum) {
+      ctx.fillStyle = tones.ground;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x, y - high);
+      ctx.lineTo(x + s, y - e - high);
+      ctx.lineTo(x + a + s, y - e - high);
+      ctx.lineTo(x + a + s, y - e);
+      ctx.lineTo(x + a, y);
+      ctx.fill();
+      ctx.strokeStyle = lum > 0.62 ? INK.now : shade(lum, 1);
+      wire(x, y, a, s, e, high);
+      ctx.globalAlpha = 0.25 * lum;
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    },
+    // A pin: a thin stem with a round head.
+    minimal(x, y, a, s, e, high, lum) {
+      ctx.strokeStyle = ctx.fillStyle = shade(lum, 1);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x + a / 2, y);
+      ctx.lineTo(x + a / 2, y - high);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x + a / 2, y - high, a * (0.14 + lum * 0.2), 0, Math.PI * 2);
+      ctx.fill();
+    },
+  };
+  let look = 'handheld';
   function paint(t) {
     const d = size();
     const w = heat.clientWidth;
@@ -328,6 +419,10 @@ export function habits({ $, fx, INK, motion, award, world, now, clamp }) {
         const a = u * 0.86;
         const s = u * 0.62 * 0.86;
         const e = v * 0.86;
+        if (HAND[look]) {
+          HAND[look](x, y, a, s, e, high, lum);
+          continue;
+        }
         // Right side, front, top.
         ctx.fillStyle = shade(lum, 0.55);
         ctx.beginPath();
@@ -360,7 +455,8 @@ export function habits({ $, fx, INK, motion, award, world, now, clamp }) {
     hot = null;
   });
   const dress = () => {
-    tones = { low: rgb('--rule'), high: rgb('--accent') };
+    look = document.documentElement.dataset.look;
+    tones = { low: rgb('--rule'), high: rgb('--accent'), ground: `rgb(${rgb('--bg').join(',')})` };
     paint(0);
   };
   dress();
@@ -882,11 +978,12 @@ export function devices({ $, motion, pointer, clamp, fx }) {
   const slide = $('wipe-in');
   const rig = $('rig');
   const from = [
-    { x: 0, y: -90, z: -2600, rx: 75, ry: 200, rz: 30 },
-    { x: -150, y: 60, z: 1000, rx: -40, ry: -320, rz: -70 },
-    { x: 170, y: 90, z: 1000, rx: 60, ry: 380, rz: 80 },
+    { x: 0, y: -90, z: -2600, rx: 40, ry: 50, rz: 24 },
+    { x: -150, y: 60, z: 700, rx: -30, ry: -55, rz: -50 },
+    { x: 170, y: 90, z: 700, rx: 35, ry: 60, rz: 55 },
   ];
-  const depth = [0, 70, 120];
+  // Nearer means larger, and a phone has no room for that beside its margins.
+  const depth = innerWidth < 760 ? [0, 0, 0] : [0, 70, 120];
   let locked = false;
   const tilt = { x: 0, y: 0 };
   // Set on the whole group, so the PC, tablet and phone all change together.
