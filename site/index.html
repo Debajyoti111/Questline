@@ -34,11 +34,14 @@
   </head>
   <body>
     <a class="skip" href="#download">Skip to download</a>
-    <header class="top wrap" id="top">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="curtain" aria-hidden="true"></div>
+    <header class="top">
       <a class="brand" href="#top" aria-label="Questline, back to the top">
         <svg class="mark" viewBox="60 60 430 430" width="34" height="34" aria-hidden="true">
-          <path d="M273.45 338.51A146 146 0 1 1 338.51 273.45L285.07 220.02A78 78 0 1 0 220.02 285.07Z" />
-          <path d="M230.63 250.43L330 372L372 330L250.43 230.63A14 14 0 0 0 230.63 250.43Z" />
+          <path class="mark-ring" d="M273.45 338.51A146 146 0 1 1 338.51 273.45L285.07 220.02A78 78 0 1 0 220.02 285.07Z" />
+          <path class="mark-trail" d="M230.63 250.43L330 372L372 330L250.43 230.63A14 14 0 0 0 230.63 250.43Z" />
           <path class="mark-star" d="M380 280Q407 353 480 380Q407 407 380 480Q353 407 280 380Q353 353 380 280Z" />
         </svg>
         <span>Questline</span>
@@ -48,12 +51,23 @@
         <a href="#levels">Levels</a>
         <a href="#download">Download</a>
       </nav>
+      <button class="motion" id="motion" type="button" aria-pressed="true" hidden>
+        <i></i><span class="motion-text">Animations on</span>
+      </button>
+      <div class="hud" id="hud" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle class="hud-track" cx="24" cy="24" r="20" pathLength="1" />
+          <circle class="hud-fill" cx="24" cy="24" r="20" pathLength="1" />
+        </svg>
+        <span class="hud-level" id="level">1</span>
+        <span class="hud-xp"><b id="xp">0</b> XP</span>
+      </div>
     </header>
 
-    <main>
-      <section class="hero wrap">
+    <main id="top">
+      <section class="hero" data-stop data-fade="0" data-low="-0.5" data-sun="0.1">
         <div class="hero-text">
-          <h1>A to-do list that gives you XP</h1>
+          <h1 data-letters>A to-do list that gives you XP</h1>
           <p class="lead">
             Tasks, habits, projects and diaries, on Windows and Android. Tick something off and you
             get XP. Enough XP unlocks avatars and frames.
@@ -104,103 +118,177 @@
         </div>
       </section>
 
-      <section class="inside wrap" id="inside">
-        <div class="in-today">
-          <div>
-            <h2>Your day</h2>
+      <section class="day" id="day" data-stop data-fade="0" data-sun="0">
+        <div class="day-stage">
+          <div class="day-copy">
+            <h2 data-letters>Your day</h2>
             <p>
-              Tasks and habits in the order of your day, with the next one marked. Set
-              a reminder or an alarm for anything with a time.
+              Tasks and habits in the order of your day, with the next one marked. Set a reminder or
+              an alarm for anything with a time.
             </p>
           </div>
-          <div class="screen">
-            <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-today-dark.webp" />
-              <img
-                data-shot="today"
-                src="shots/handheld-today-light.webp"
-                width="540"
-                height="1129"
-                loading="lazy"
-                alt="The Today screen on a phone: a week of dates, then eight tasks and habits with their times"
-              />
-            </picture>
-          </div>
-        </div>
-        <div class="in-rest">
-          <article>
-            <div>
-              <h2>Habits</h2>
-              <p>
-                Every habit shows its last seven days. Days off don't count against
-                a habit, and a missed day never costs XP.
-              </p>
-            </div>
-            <div class="screen crop">
-            <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-habits-dark.webp" />
-              <img
-                data-shot="habits"
-                src="shots/handheld-habits-light.webp"
-                width="540"
-                height="1129"
-                loading="lazy"
-                alt="The Habits screen: four habits, each with seven days ticked or open"
-              />
-            </picture>
-            </div>
-          </article>
-          <article>
-            <div>
-              <h2>Projects</h2>
-              <p>
-                One page for each project, with its task board, milestones, files, links and logs.
-              </p>
-            </div>
-            <div class="screen crop">
-            <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-project-dark.webp" />
-              <img
-                data-shot="project"
-                src="shots/handheld-project-light.webp"
-                width="540"
-                height="1129"
-                loading="lazy"
-                alt="A project page with its milestones drawn from start to goal"
-              />
-            </picture>
-            </div>
-          </article>
-          <article>
-            <div>
-              <h2>Logs</h2>
-              <p>
-                Notes and diaries. Type them, or write by hand with a pen or a finger. On Android the
-                app can turn handwriting into text.
-              </p>
-            </div>
-            <div class="screen crop">
-            <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-logs-dark.webp" />
-              <img
-                data-shot="logs"
-                src="shots/handheld-logs-light.webp"
-                width="540"
-                height="1129"
-                loading="lazy"
-                alt="The Logs screen with two diaries and five notes"
-              />
-            </picture>
-            </div>
-          </article>
+          <div class="clock" id="clock" aria-hidden="true">07:00</div>
+          <ol class="flight" id="flight">
+            <li><b>Morning run</b><span>Habit</span><time>07:00</time></li>
+            <li><b>Reply to Jonas</b><span>Inbox</span><time>09:30</time></li>
+            <li><b>Pay the electricity bill</b><span>Inbox</span><time>11:00</time></li>
+            <li><b>Buy running shoes</b><span>Half marathon</span><time>14:00</time></li>
+            <li><b>Practice guitar</b><span>Habit</span><time>18:30</time></li>
+            <li><b>Book the race</b><span>Half marathon</span><time>20:00</time></li>
+          </ol>
         </div>
       </section>
 
-      <section class="looks" id="looks">
+      <section class="scene" id="habits" data-stop data-fade="0.86" data-sun="-0.3">
+        <div class="wrap">
+          <div class="scene-head">
+            <h2 data-letters>Habits</h2>
+            <p>
+              Every habit shows its last seven days. Days off don't count against a habit, and a
+              missed day never costs XP.
+            </p>
+          </div>
+          <div class="week" id="week" role="group" aria-label="A week of a habit">
+            <button type="button" aria-pressed="false"><span>Mon</span></button>
+            <button type="button" aria-pressed="false"><span>Tue</span></button>
+            <button type="button" aria-pressed="false"><span>Wed</span></button>
+            <i class="rest"><span>Off</span></i>
+            <button type="button" aria-pressed="false"><span>Fri</span></button>
+            <button type="button" aria-pressed="false"><span>Sat</span></button>
+            <button type="button" aria-pressed="false"><span>Sun</span></button>
+          </div>
+          <canvas
+            class="heat"
+            id="heat"
+            role="img"
+            aria-label="Days drawn as blocks, taller on fuller days"
+          ></canvas>
+          <p class="heat-note" id="heat-note">Drag across the days to tick them off. The taller the block, the more you did that day.</p>
+        </div>
+      </section>
+
+      <section class="scene" id="projects" data-stop data-fade="0.86" data-sun="0.3">
+        <div class="wrap">
+          <div class="scene-head">
+            <h2 data-letters>Projects</h2>
+            <p>
+              One page for each project, with its task board, milestones, files, links and logs. Throw
+              a card into Done.
+            </p>
+          </div>
+          <div class="road" aria-hidden="true">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+              <path d="M0 60C120 60 130 92 240 92S420 28 540 28 720 92 840 92 1000 40 1200 40" />
+              <path
+                id="road-lit"
+                pathLength="1"
+                d="M0 60C120 60 130 92 240 92S420 28 540 28 720 92 840 92 1000 40 1200 40"
+              />
+            </svg>
+          </div>
+          <div class="board" id="board">
+            <div class="col">
+              <h3>To do</h3>
+              <button type="button" class="card">Buy the domain<small>Tuesday</small></button>
+              <button type="button" class="card">
+                Ask Mira for feedback<small>Sunday</small>
+              </button>
+            </div>
+            <div class="col">
+              <h3>Doing</h3>
+              <button type="button" class="card">
+                Build the project grid<small>2 of 3 steps</small>
+              </button>
+              <button type="button" class="card">
+                Record a demo<small>Saturday</small>
+              </button>
+            </div>
+            <div class="col done">
+              <h3>Done</h3>
+            </div>
+          </div>
+          <p class="sr" role="status" id="board-say"></p>
+        </div>
+      </section>
+
+      <section class="scene" id="logs" data-stop data-fade="0.86" data-sun="-0.4">
+        <div class="wrap">
+          <div class="scene-head">
+            <h2 data-letters>Logs</h2>
+            <p>
+              Notes and diaries. Type them, or write by hand with a pen or a finger. On Android the app
+              can turn handwriting into text.
+            </p>
+          </div>
+          <div class="logs-grid">
+          <div class="book-side">
+            <div class="book" id="book" aria-label="A diary with four pages" role="group">
+              <div class="leaf">
+                <div class="page front cover"><strong>Everyday</strong><span>4 pages</span></div>
+                <div class="page back">
+                  <h3><b>21</b> Monday</h3>
+                  <p>Rest day. Soup, a film, early night.</p>
+                </div>
+              </div>
+              <div class="leaf">
+                <div class="page front">
+                  <h3><b>22</b> Tuesday</h3>
+                  <p>Guitar: the bridge is clean at 90 bpm. Try 100 tomorrow.</p>
+                </div>
+                <div class="page back">
+                  <h3><b>23</b> Wednesday</h3>
+                  <p>Fixed the back wheel. It squeaks now, but it turns.</p>
+                </div>
+              </div>
+              <div class="leaf">
+                <div class="page front">
+                  <h3><b>24</b> Thursday</h3>
+                  <p>Ran before sunrise. Cold hands, clear head. The river path was empty.</p>
+                </div>
+                <div class="page back cover"></div>
+              </div>
+            </div>
+            <div class="book-nav">
+              <button type="button" class="line-btn btn small-btn" id="page-back">Page back</button>
+              <button type="button" class="line-btn btn small-btn" id="page-next">Turn the page</button>
+            </div>
+          </div>
+          <div class="ink-side">
+            <div class="ink">
+              <canvas id="ink" role="img" aria-label="A sheet you can draw on"></canvas>
+              <span class="ink-hint" id="ink-hint">Draw here</span>
+            </div>
+            <div class="ink-tools">
+              <button
+                type="button"
+                class="pen c1"
+                aria-pressed="true"
+                aria-label="First ink"
+              ></button>
+              <button
+                type="button"
+                class="pen c2"
+                aria-pressed="false"
+                aria-label="Second ink"
+              ></button>
+              <button
+                type="button"
+                class="pen c3"
+                aria-pressed="false"
+                aria-label="Third ink"
+              ></button>
+              <button type="button" class="line-btn btn small-btn" id="ink-clear">Clear</button>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="looks" id="looks" data-stop data-fade="0.8" data-sun="0">
         <div class="wrap">
           <div class="looks-top">
             <div>
-              <h2>Five looks</h2>
+              <h2 data-letters>Five looks</h2>
               <p>You start with Handheld. Pick another and this page changes with it.</p>
             </div>
             <fieldset class="look-pick" id="look-pick">
@@ -227,6 +315,9 @@
             </label>
             </fieldset>
           </div>
+          </div>
+          <div class="dev-scroll">
+          <div class="dev-stage wrap">
           <div class="rig" id="rig">
             <div class="screen pc">
               <img data-pair="pc-dark" src="shots/handheld-pc-dark.webp" width="1440" height="900" loading="lazy" alt="Questline on a PC, with the day in the middle and progress beside it" />
@@ -247,17 +338,76 @@
               >Light</span
             ></label
           >
-        </div>
+          </div>
+          <div class="dev-run"></div>
+          </div>
+          <div class="wrap strip">
+            <figure>
+              <div class="screen">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-today-dark.webp" />
+                  <img data-shot="today" src="shots/handheld-today-light.webp" width="540" height="1129" loading="lazy" alt="The Today screen on a phone: a week of dates, then eight tasks and habits with their times" />
+                </picture>
+              </div>
+              <figcaption>Today</figcaption>
+            </figure>
+            <figure>
+              <div class="screen">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-habits-dark.webp" />
+                  <img data-shot="habits" src="shots/handheld-habits-light.webp" width="540" height="1129" loading="lazy" alt="The Habits screen: four habits, each with seven days ticked or open" />
+                </picture>
+              </div>
+              <figcaption>Habits</figcaption>
+            </figure>
+            <figure>
+              <div class="screen">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-project-dark.webp" />
+                  <img data-shot="project" src="shots/handheld-project-light.webp" width="540" height="1129" loading="lazy" alt="A project page with its milestones drawn from start to goal" />
+                </picture>
+              </div>
+              <figcaption>A project</figcaption>
+            </figure>
+            <figure>
+              <div class="screen">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="shots/handheld-logs-dark.webp" />
+                  <img data-shot="logs" src="shots/handheld-logs-light.webp" width="540" height="1129" loading="lazy" alt="The Logs screen with two diaries and five notes" />
+                </picture>
+              </div>
+              <figcaption>Logs</figcaption>
+            </figure>
+          </div>
       </section>
 
-      <section class="levels wrap" id="levels">
+      <section class="levels" id="levels" data-stop data-fade="0.8" data-sun="-0.25">
+        <div class="wrap levels-grid">
+          <div class="climb" id="climb">
+            <svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+              <path class="climb-bed" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40" />
+            </svg>
+            <svg class="climb-lit" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+              <path class="climb-hill" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40V400H0Z" />
+              <path class="climb-line" id="climb-line-lit" d="M0 372C120 372 210 330 360 286S560 236 720 180 960 120 1116 60L1200 40" />
+            </svg>
+            <div class="climber" id="climber" aria-hidden="true">
+              <img data-worn="avatar" src="looks/avatar-seraph.svg" width="100" height="100" alt="" />
+              <img data-worn="frame" src="looks/frame-flames.svg" width="136" height="136" alt="" />
+            </div>
+            <ol class="camps" id="camps">
+              <li class="got" data-level="20"><b>20</b><span>Trailblazer</span></li>
+              <li class="got" data-level="50"><b>50</b><span>Champion</span></li>
+              <li class="got" data-level="70"><b>70</b><span>Legend</span></li>
+            </ol>
+          </div>
         <div class="lev-side">
-          <h2>70 levels</h2>
+          <h2 data-letters>70 levels</h2>
           <p>
             Levels only unlock avatars and frames. You start with 3 avatars and can earn 19 more, plus
             14 frames. Two habits a day get you to level 70 in about five months.
           </p>
-          <div class="worn" aria-hidden="true">
+          <div class="worn" id="look-now" aria-hidden="true">
             <img data-worn="avatar" src="looks/avatar-seraph.svg" width="100" height="100" alt="" />
             <img data-worn="frame" src="looks/frame-flames.svg" width="136" height="136" alt="" />
           </div>
@@ -495,10 +645,15 @@
             </li>
           </ul>
         </div>
+        </div>
       </section>
 
+      <div class="solid" id="solid">
       <section class="cost wrap" id="pricing">
-        <h2>It costs nothing</h2>
+        <div>
+          <h2>It costs nothing</h2>
+          <button class="price" id="price" type="button" tabindex="-1" aria-hidden="true"><i>$</i><i>0</i></button>
+        </div>
         <div>
           <p class="lead">
             Questline is free on Windows and Android. There is no paid version. If you like it, you can <a href="#tip">leave a tip</a>.
@@ -551,6 +706,7 @@
               <span class="gate-size" data-size="Questline.apk"></span>
             </a>
           </div>
+          <p id="run" role="status"></p>
           <div class="know">
             <p>
               <b>Your device will warn you.</b> The apps come from this website, not from a store, so
@@ -639,7 +795,7 @@
             <summary>How do I update?</summary>
             <p>
               Make a backup in the app, download the newest version here and install it over the old
-              one. Your data stays.
+              one. Your tasks and notes are kept.
             </p>
           </details>
           <details>
@@ -688,7 +844,9 @@
           </div>
         </div>
       </section>
+      </div>
     </main>
+    <div id="reward" aria-live="polite"></div>
 
     <footer class="foot">
       <div class="wrap">
